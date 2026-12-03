@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 7: الْبَيَانَاتُ الشَّخْصِيَّةُ | E-Modul Bahasa Arab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxury: {
+                            pink: '#fdf2f8', pinkDark: '#fce7f3',
+                            purple: '#4c1d95', purpleLight: '#6d28d9',
+                            gold: '#d4af37', goldLight: '#f3e5ab',
+                            white: '#ffffff', dark: '#1a1a1a'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gold-gradient-text { background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #d4af37 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(212, 175, 55, 0.2); }
+        .text-arabic { font-family: 'Amiri', serif; direction: rtl; line-height: 2; }
+        .hover-lift { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .hover-lift:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(76, 29, 149, 0.15); }
+        #progress-bar { width: 0%; transition: width 0.2s ease; }
+        
+        /* Vocab Card */
+        .vocab-card { perspective: 1000px; height: 160px; cursor: pointer; }
+        .vocab-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+        .vocab-card.flipped .vocab-card-inner { transform: rotateY(180deg); }
+        .vocab-card-front, .vocab-card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 0.75rem; padding: 0.75rem; border: 1px solid #d4af37; }
+        .vocab-card-front { background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%); color: white; }
+        .vocab-card-back { background: #fdf2f8; color: #4c1d95; transform: rotateY(180deg); }
+        
+        /* ID Card */
+        .id-card { background: linear-gradient(135deg, #fdf2f8 0%, #ffffff 100%); border: 2px solid #d4af37; position: relative; overflow: hidden; box-shadow: 0 20px 50px rgba(76, 29, 149, 0.15); }
+        .id-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 80px; background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%); }
+        
+        /* Month Card */
+        .month-card { transition: all 0.3s; cursor: pointer; }
+        .month-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3); }
+        
+        /* Number Grid */
+        .number-btn { transition: all 0.2s; }
+        .number-btn:hover { transform: scale(1.1); background: #d4af37 !important; color: white !important; }
+        
+        /* Exam */
+        .exam-container { background: linear-gradient(135deg, rgba(253, 242, 248, 0.9) 0%, rgba(255, 255, 255, 0.9) 100%); border: 2px solid rgba(212, 175, 55, 0.3); }
+        .exam-question.answered-correct { border-left: 4px solid #10b981 !important; background: rgba(16, 185, 129, 0.05); }
+        .exam-question.answered-wrong { border-left: 4px solid #ef4444 !important; background: rgba(239, 68, 68, 0.05); }
+        .exam-match-btn.selected { background: #d4af37 !important; color: white !important; transform: scale(1.02); }
+        .exam-match-btn.matched { background: #10b981 !important; color: white !important; cursor: not-allowed; opacity: 0.8; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: bold; margin: 0 auto; }
+        .score-circle.pass { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3); }
+        .score-circle.fail { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); color: white; box-shadow: 0 10px 30px rgba(239, 68, 68, 0.3); }
+        .discussion-card { border-left: 3px solid #d4af37; background: rgba(243, 229, 171, 0.2); }
+        
+        /* Form */
+        .form-input { transition: all 0.2s; }
+        .form-input:focus { border-color: #d4af37; box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2); }
+        .form-input.valid { border-color: #10b981; background: rgba(16, 185, 129, 0.05); }
+        .form-input.invalid { border-color: #ef4444; background: rgba(239, 68, 68, 0.05); }
+        
+        /* Print */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+            .id-card { box-shadow: none !important; border: 2px solid #000 !important; }
+        }
+        
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out; }
+    </style>
+</head>
+<body class="bg-luxury-pink text-luxury-dark font-sans antialiased selection:bg-luxury-gold selection:text-white">
+
+    <!-- Progress Bar -->
+    <div class="fixed top-0 left-0 w-full h-1.5 bg-luxury-purple/20 z-[60]">
+        <div id="progress-bar" class="h-full bg-luxury-gold shadow-[0_0_10px_#d4af37]"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-1.5 w-full z-50 bg-white/90 backdrop-blur-md border-b border-luxury-gold/20 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="text-luxury-purple hover:text-luxury-gold transition-colors" title="Beranda">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                </a>
+                <span class="font-serif text-lg md:text-xl font-bold text-luxury-purple">Bab 7: <span class="font-arabic text-luxury-gold">الْبَيَانَاتُ</span></span>
+            </div>
+            <div class="hidden md:flex space-x-5 text-sm font-medium text-luxury-purple/80">
+                <a href="#mufradat" class="hover:text-luxury-gold transition-colors">Mufradat</a>
+                <a href="#qawaid" class="hover:text-luxury-gold transition-colors">Qawaid</a>
+                <a href="#latihan" class="hover:text-luxury-gold transition-colors">Latihan</a>
+                <a href="#permainan" class="hover:text-luxury-gold transition-colors">Permainan</a>
+            </div>
+            <div class="text-xs font-bold text-luxury-gold bg-luxury-purple/10 px-3 py-1 rounded-full">
+                Progres: <span id="progress-text">0%</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- A. Cover Bab -->
+    <section id="cover" class="pt-24 pb-16 md:pt-32 md:pb-24 px-6 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-luxury-purple/5 to-transparent pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6 animate-fade-in-up">
+                <div class="inline-block px-4 py-1.5 border border-luxury-gold/40 rounded-full text-luxury-purple text-xs font-bold tracking-widest uppercase bg-white/60">E-MODUL BAB 7</div>
+                <h1 class="font-arabic text-5xl md:text-7xl font-bold text-luxury-purple leading-tight text-arabic">
+                    الْبَيَانَاتُ <br>
+                    <span class="gold-gradient-text">الشَّخْصِيَّةُ</span>
+                </h1>
+                <h2 class="font-serif text-3xl font-semibold text-luxury-dark">Identitas Pribadi</h2>
+                <p class="text-luxury-purple/70 leading-relaxed max-w-md">Mempelajari kosakata identitas pribadi, angka Arab, nama bulan, tanggal lahir, serta kaidah idhafah untuk mengisi formulir dan memperkenalkan data diri secara lengkap dalam bahasa Arab.</p>
+                <div class="flex gap-4 pt-2">
+                    <a href="#peta-konsep" class="px-6 py-3 bg-luxury-purple text-white font-semibold rounded-sm hover:bg-luxury-purpleLight transition-all shadow-lg flex items-center gap-2">
+                        Mulai Belajar <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="relative flex justify-center">
+                <div class="relative w-full max-w-md aspect-[4/3] rounded-xl shadow-2xl border-2 border-luxury-gold/30 overflow-hidden bg-white">
+                    <div class="absolute inset-0 bg-gradient-to-br from-luxury-purple to-luxury-purpleLight flex items-center justify-center p-8">
+                        <div class="text-center text-white">
+                            <div class="text-6xl mb-4">🪪 📋 📅</div>
+                            <h3 class="font-serif text-2xl font-bold text-luxury-gold">Identitas & Biodata</h3>
+                            <p class="font-arabic text-2xl mt-2 text-arabic text-luxury-goldLight">اِسْمٌ، عُمْرٌ، تَارِيخٌ</p>
+                            <p class="text-sm mt-3 text-white/80 italic">25 Kosakata • 12 Bulan • Angka Arab</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- B. Tujuan & Peta Konsep -->
+    <section id="tujuan" class="py-16 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="font-serif text-3xl font-bold text-luxury-purple mb-8 text-center">Tujuan <span class="gold-gradient-text">Pembelajaran</span></h2>
+            <div class="grid md:grid-cols-2 gap-4 mb-12">
+                <div class="glass-card p-5 rounded-lg flex gap-4 items-start hover-lift">
+                    <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center text-luxury-gold flex-shrink-0 font-bold">١</div>
+                    <div><h4 class="font-bold text-luxury-purple mb-1">Kognitif</h4><p class="text-sm text-luxury-purple/70">Menghafal 25 kosakata identitas, 12 nama bulan, dan angka Arab 1-12.</p></div>
+                </div>
+                <div class="glass-card p-5 rounded-lg flex gap-4 items-start hover-lift">
+                    <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center text-luxury-gold flex-shrink-0 font-bold">٢</div>
+                    <div><h4 class="font-bold text-luxury-purple mb-1">Afektif</h4><p class="text-sm text-luxury-purple/70">Menunjukkan ketelitian dan kejujuran saat mengisi data pribadi.</p></div>
+                </div>
+                <div class="glass-card p-5 rounded-lg flex gap-4 items-start hover-lift">
+                    <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center text-luxury-gold flex-shrink-0 font-bold">٣</div>
+                    <div><h4 class="font-bold text-luxury-purple mb-1">Psikomotorik</h4><p class="text-sm text-luxury-purple/70">Mengisi formulir biodata dan menulis paragraf identitas dengan benar.</p></div>
+                </div>
+                <div class="glass-card p-5 rounded-lg flex gap-4 items-start hover-lift">
+                    <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center text-luxury-gold flex-shrink-0 font-bold">٤</div>
+                    <div><h4 class="font-bold text-luxury-purple mb-1">Qawaid</h4><p class="text-sm text-luxury-purple/70">Memahami idhafah, perbedaan dengan na'at-man'ut, dan fi'il وُلِدَ.</p></div>
+                </div>
+            </div>
+
+            <h2 class="font-serif text-3xl font-bold text-luxury-purple mb-8 text-center">Peta <span class="gold-gradient-text">Konsep</span></h2>
+            <div class="flex flex-col items-center gap-4">
+                <div class="glass-card p-6 rounded-lg w-64 shadow-soft border-l-4 border-luxury-gold text-center">
+                    <div class="font-arabic text-2xl text-luxury-purple font-bold mb-2 text-arabic">الْبَيَانَاتُ الشَّخْصِيَّةُ</div>
+                    <div class="text-sm text-luxury-purple/70">Identitas Pribadi</div>
+                </div>
+                <svg class="w-8 h-8 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full">
+                    <div class="glass-card p-4 rounded-lg shadow-soft border-t-4 border-t-luxury-purple text-center">
+                        <div class="text-3xl mb-2">🪪</div>
+                        <div class="font-arabic text-lg text-luxury-purple font-bold mb-1 text-arabic">الْهُوِيَّة</div>
+                        <div class="text-xs text-luxury-purple/70">Data Diri</div>
+                    </div>
+                    <div class="glass-card p-4 rounded-lg shadow-soft border-t-4 border-t-luxury-gold text-center">
+                        <div class="text-3xl mb-2">🔢</div>
+                        <div class="font-arabic text-lg text-luxury-purple font-bold mb-1 text-arabic">الْأَرْقَام</div>
+                        <div class="text-xs text-luxury-purple/70">Angka Arab</div>
+                    </div>
+                    <div class="glass-card p-4 rounded-lg shadow-soft border-t-4 border-t-luxury-purple text-center">
+                        <div class="text-3xl mb-2">📅</div>
+                        <div class="font-arabic text-lg text-luxury-purple font-bold mb-1 text-arabic">الشُّهُور</div>
+                        <div class="text-xs text-luxury-purple/70">Nama Bulan</div>
+                    </div>
+                    <div class="glass-card p-4 rounded-lg shadow-soft border-t-4 border-t-luxury-gold text-center">
+                        <div class="text-3xl mb-2">📝</div>
+                        <div class="font-arabic text-lg text-luxury-purple font-bold mb-1 text-arabic">الْإِضَافَة</div>
+                        <div class="text-xs text-luxury-purple/70">Kaidah Idhafah</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- C. Mufradat (25 Kosakata Identitas) -->
+    <section id="mufradat" class="py-16 bg-luxury-pinkDark/30">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="font-serif text-3xl font-bold text-luxury-purple mb-2 text-center">Mufradat <span class="gold-gradient-text">(25 Kosakata Identitas)</span></h2>
+            <p class="text-center text-luxury-purple/60 mb-10 text-sm">Klik kartu untuk melihat arti. Klik ikon speaker untuk mendengar pelafalan. <span class="text-xs text-luxury-gold bg-luxury-purple/10 px-2 py-0.5 rounded">TTS Browser</span></p>
+            
+            <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 flex items-center gap-2">
+                <span class="bg-luxury-gold text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">١</span>
+                البيانات الأساسية - Data Dasar
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-10" id="vocab-dasar"></div>
+
+            <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 flex items-center gap-2">
+                <span class="bg-luxury-gold text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">٢</span>
+                العائلة والعنوان - Keluarga & Alamat
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 mb-10" id="vocab-keluarga"></div>
+
+            <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 flex items-center gap-2">
+                <span class="bg-luxury-gold text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">٣</span>
+                التعليم والمهنة - Pendidikan & Profesi
+            </h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4" id="vocab-pendidikan"></div>
+        </div>
+    </section>
+
+    <!-- D. Angka Arab & Nama Bulan -->
+    <section id="angka-bulan" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="font-serif text-3xl font-bold text-luxury-purple mb-8 text-center">Angka Arab & <span class="gold-gradient-text">Nama Bulan</span></h2>
+            
+            <!-- Angka Arab -->
+            <div class="glass-card p-6 rounded-xl mb-8">
+                <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 flex items-center gap-2">
+                    <span class="text-2xl">🔢</span> Angka Arab (الأرقام العربية)
+                </h3>
+                <p class="text-sm text-luxury-purple/70 mb-4">Klik angka untuk mendengar pelafalannya. Perhatikan perbedaan angka Arab Timur (٠-٩) dan angka Latin (0-9).</p>
+                <div class="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-12 gap-3" id="number-grid"></div>
+                <div class="mt-4 p-3 bg-luxury-pink rounded text-xs text-luxury-purple/70">
+                    <strong>💡 Catatan:</strong> Di negara-negara Arab digunakan angka Timur (٠١٢٣٤٥٦٧٨٩), sedangkan di Indonesia kita menggunakan angka Latin (0123456789). Keduanya mewakili nilai yang sama.
+                </div>
+            </div>
+
+            <!-- Nama Bulan -->
+            <div class="glass-card p-6 rounded-xl">
+                <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 flex items-center gap-2">
+                    <span class="text-2xl">📅</span> Nama Bulan (أَسْمَاءُ الشُّهُور)
+                </h3>
+                <p class="text-sm text-luxury-purple/70 mb-4">Klik kartu bulan untuk mendengar pelafalan dan melihat nomor bulannya.</p>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3" id="month-grid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- E. Ungkapan Identitas -->
+    <section id="ungkapan" class="py-16 bg-luxury-pinkDark/30">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="font-serif text-3xl font-bold text-luxury-purple mb-8 text-center">Ungkapan <span class="gold-gradient-text">Identitas Pribadi</span></h2>
+            <div class="grid md:grid-cols-2 gap-4" id="ungkapan-grid"></div>
+        </div>
+    </section>
+
+    <!-- F. Qawaid -->
+    <section id="qawaid" class="py-16 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="font-serif text-3xl font-bold text-luxury-purple mb-8 text-center">Qawaid <span class="gold-gradient-text">(Tata Bahasa)</span></h2>
+            
+            <!-- Idhafah -->
+            <div class="glass-card p-8 rounded-xl shadow-soft mb-6">
+                <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 flex items-center gap-2">
+                    <span class="text-2xl">🔗</span> Idhafah (الإضافة)
+                </h3>
+                <p class="text-sm text-luxury-purple/70 mb-4">Idhafah adalah penggabungan dua kata benda (isim) sehingga kata pertama bergantung pada kata kedua untuk menentukan maknanya (kepemilikan, spesifikasi, dll).</p>
+                <div class="bg-luxury-pink p-4 rounded-lg mb-4">
+                    <p class="text-sm font-semibold text-luxury-purple mb-2">Rumus: <span class="font-arabic text-arabic text-luxury-gold">مُضَافٌ + مُضَافٌ إِلَيْهِ</span></p>
+                    <p class="text-xs text-luxury-purple/70">(Mudhaf + Mudhaf Ilaih)</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-luxury-purple text-white">
+                            <tr><th class="p-3 rounded-tl-lg">Idhafah</th><th class="p-3">Arti</th><th class="p-3 rounded-tr-lg">Contoh Kalimat</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 text-center">
+                            <tr class="hover:bg-luxury-pink"><td class="p-3 font-arabic text-xl text-arabic">اسْمِي</td><td class="p-3">Namaku</td><td class="p-3 font-arabic text-arabic">اسْمِي أَحْمَد</td></tr>
+                            <tr class="hover:bg-luxury-pink"><td class="p-3 font-arabic text-xl text-arabic">عُمْرِي</td><td class="p-3">Umurku</td><td class="p-3 font-arabic text-arabic">عُمْرِي خَمْسَةَ عَشَرَ عَامًا</td></tr>
+                            <tr class="hover:bg-luxury-pink"><td class="p-3 font-arabic text-xl text-arabic">تَارِيخُ مِيلَادِي</td><td class="p-3">Tanggal lahirku</td><td class="p-3 font-arabic text-arabic">تَارِيخُ مِيلَادِي فِي يَنَايِر</td></tr>
+                            <tr class="hover:bg-luxury-pink"><td class="p-3 font-arabic text-xl text-arabic">وَالِدِي</td><td class="p-3">Ayahku</td><td class="p-3 font-arabic text-arabic">وَالِدِي مُدَرِّسٌ</td></tr>
+                            <tr class="hover:bg-luxury-pink"><td class="p-3 font-arabic text-xl text-arabic">رَقْمُ هَاتِفِي</td><td class="p-3">Nomor teleponku</td><td class="p-3 font-arabic text-arabic">رَقْمُ هَاتِفِي ...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Perbedaan Idhafah vs Na'at-Man'ut -->
+            <div class="glass-card p-8 rounded-xl shadow-soft mb-6">
+                <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 flex items-center gap-2">
+                    <span class="text-2xl">⚖️</span> Perbedaan Idhafah dan Na'at-Man'ut
+                </h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-luxury-pink p-5 rounded-lg border-l-4 border-luxury-purple">
+                        <h4 class="font-bold text-luxury-purple mb-3">🔗 Idhafah</h4>
+                        <ul class="text-sm text-luxury-purple/80 space-y-1">
+                            <li>• Dua isim yang saling melengkapi</li>
+                            <li>• Isim pertama <strong>tanpa</strong> alif-lam (ال) dan tanwin</li>
+                            <li>• Isim kedua (madhf ilaih) biasanya <strong>ma'rifat</strong></li>
+                            <li>• Contoh: <span class="font-arabic text-arabic">كِتَابُ الطَّالِبِ</span> (buku siswa)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-luxury-pink p-5 rounded-lg border-l-4 border-luxury-gold">
+                        <h4 class="font-bold text-luxury-purple mb-3">🎨 Na'at-Man'ut</h4>
+                        <ul class="text-sm text-luxury-purple/80 space-y-1">
+                            <li>• Isim + kata sifat (na'at)</li>
+                            <li>• Kedua kata <strong>sejenis</strong> (sama-sama ada alif-lam atau tanwin)</li>
+                            <li>• Na'at mengikuti man'ut dalam gender & jumlah</li>
+                            <li>• Contoh: <span class="font-arabic text-arabic">الطَّالِبُ الْمُجْتَهِدُ</span> (siswa yang rajin)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fi'il وُلِدَ -->
+            <div class="glass-card p-8 rounded-xl shadow-soft">
+                <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 flex items-center gap-2">
+                    <span class="text-2xl">👶</span> Fi'il وُلِدَ (Lahir)
+                </h3>
+                <p class="text-sm text-luxury-purple/70 mb-4">Fi'il <span class="font-arabic text-arabic text-luxury-purple">وُلِدَ</span> (wulida) artinya "lahir". Bentuk pasif (majhūl) ini sering digunakan untuk menyatakan tanggal lahir.</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-luxury-gold text-white">
+                            <tr><th class="p-3 rounded-tl-lg">Dhamir</th><th class="p-3">Fi'il Madhi</th><th class="p-3">Arti</th><th class="p-3 rounded-tr-lg">Contoh</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 text-center">
+                            <tr class="hover:bg-luxury-pink"><td class="p-3 font-arabic text-xl text-arabic">أَنَا</td><td class="p-3 font-arabic text-xl text-arabic">وُلِدْتُ</td><td class="p-3">Saya lahir</td><td class="p-3 font-arabic text-arabic">وُلِدْتُ فِي كُورُوب</td></tr>
+                            <tr class="hover:bg-luxury-pink"><td class="p-3 font-arabic text-xl text-arabic">أَنْتَ</td><td class="p-3 font-arabic text-xl text-arabic">وُلِدْتَ</td><td class="p-3">Kamu (lk) lahir</td><td class="p-3 font-arabic text-arabic">مَتَى وُلِدْتَ؟</td></tr>
+                            <tr class="hover:bg-luxury-pink"><td class="p-3 font-arabic text-xl text-arabic">أَنْتِ</td><td class="p-3 font-arabic text-xl text-arabic">وُلِدْتِ</td><td class="p-3">Kamu (pr) lahir</td><td class="p-3 font-arabic text-arabic">وُلِدْتِ فِي يَنَايِر</td></tr>
+                            <tr class="hover:bg-luxury-pink"><td class="p-3 font-arabic text-xl text-arabic">هُوَ</td><td class="p-3 font-arabic text-xl text-arabic">وُلِدَ</td><td class="p-3">Dia (lk) lahir</td><td class="p-3 font-arabic text-arabic">وُلِدَ أَحْمَدُ فِي 2010</td></tr>
+                            <tr class="hover:bg-luxury-pink"><td class="p-3 font-arabic text-xl text-arabic">هِيَ</td><td class="p-3 font-arabic text-xl text-arabic">وُلِدَتْ</td><td class="p-3">Dia (pr) lahir</td><td class="p-3 font-arabic text-arabic">وُلِدَتْ فَاطِمَةُ فِي مَارِس</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- G. Dialog -->
+    <section id="hiwar" class="py-16 bg-luxury-pinkDark/30">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="font-serif text-3xl font-bold text-luxury-purple mb-8 text-center">Hiwar <span class="gold-gradient-text">(Dialog)</span></h2>
+            
+            <!-- Dialog 1: Mengisi Formulir -->
+            <div class="glass-card p-6 rounded-xl mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-serif text-xl font-bold text-luxury-purple">Dialog 1: Mengisi Formulir Pendaftaran</h3>
+                    <button onclick="speakArabic('الْمُدِير: السَّلَامُ عَلَيْكُمْ. مَا اسْمُكَ؟ الطَّالِب: وَعَلَيْكُمُ السَّلَام. اسْمِي مُحَمَّدُ بْنُ خَالِد. الْمُدِير: مَتَى وُلِدْتَ؟ الطَّالِب: وُلِدْتُ فِي خَمْسَةَ عَشَرَ يَنَايِر 2010. الْمُدِير: أَيْنَ تَسْكُنُ؟ الطَّالِب: أَسْكُنُ فِي كُورُوب. الْمُدِير: مَا رَقْمُ هَاتِفِكَ؟ الطَّالِب: رَقْمُ هَاتِفِي 08123456789. الْمُدِير: مَا مِهْنَةُ وَالِدِكَ؟ الطَّالِب: وَالِدِي مُدَرِّسٌ فِي الْمَدْرَسَةِ الْمُتَوَسِّطَة.')" class="px-3 py-1.5 bg-luxury-gold text-white rounded-lg text-sm hover:bg-luxury-purple">🔊 Putar</button>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex gap-3"><div class="w-10 h-10 rounded-full bg-luxury-purple flex items-center justify-center text-white font-bold flex-shrink-0 text-sm">م</div><div class="bg-luxury-pink p-3 rounded-lg flex-1"><p class="font-arabic text-lg text-luxury-purple text-arabic">الْمُدِير: السَّلَامُ عَلَيْكُمْ. مَا اسْمُكَ؟</p><p class="text-xs text-luxury-purple/70 mt-1">Kepala Sekolah: Assalamu'alaikum. Siapa namamu?</p></div></div>
+                    <div class="flex gap-3 flex-row-reverse"><div class="w-10 h-10 rounded-full bg-luxury-gold flex items-center justify-center text-white font-bold flex-shrink-0 text-sm">ط</div><div class="bg-luxury-gold/10 p-3 rounded-lg flex-1 text-right"><p class="font-arabic text-lg text-luxury-purple text-arabic">الطَّالِب: وَعَلَيْكُمُ السَّلَام. اسْمِي مُحَمَّدُ بْنُ خَالِد.</p><p class="text-xs text-luxury-purple/70 mt-1">Siswa: Wa'alaikumussalam. Namaku Muhammad bin Khalid.</p></div></div>
+                    <div class="flex gap-3"><div class="w-10 h-10 rounded-full bg-luxury-purple flex items-center justify-center text-white font-bold flex-shrink-0 text-sm">م</div><div class="bg-luxury-pink p-3 rounded-lg flex-1"><p class="font-arabic text-lg text-luxury-purple text-arabic">الْمُدِير: مَتَى وُلِدْتَ؟</p><p class="text-xs text-luxury-purple/70 mt-1">Kepala Sekolah: Kapan kamu lahir?</p></div></div>
+                    <div class="flex gap-3 flex-row-reverse"><div class="w-10 h-10 rounded-full bg-luxury-gold flex items-center justify-center text-white font-bold flex-shrink-0 text-sm">ط</div><div class="bg-luxury-gold/10 p-3 rounded-lg flex-1 text-right"><p class="font-arabic text-lg text-luxury-purple text-arabic">الطَّالِب: وُلِدْتُ فِي خَمْسَةَ عَشَرَ يَنَايِر 2010.</p><p class="text-xs text-luxury-purple/70 mt-1">Siswa: Saya lahir pada 15 Januari 2010.</p></div></div>
+                    <div class="flex gap-3"><div class="w-10 h-10 rounded-full bg-luxury-purple flex items-center justify-center text-white font-bold flex-shrink-0 text-sm">م</div><div class="bg-luxury-pink p-3 rounded-lg flex-1"><p class="font-arabic text-lg text-luxury-purple text-arabic">الْمُدِير: أَيْنَ تَسْكُنُ؟ مَا رَقْمُ هَاتِفِكَ؟</p><p class="text-xs text-luxury-purple/70 mt-1">Kepala Sekolah: Di mana kamu tinggal? Apa nomor HP-mu?</p></div></div>
+                    <div class="flex gap-3 flex-row-reverse"><div class="w-10 h-10 rounded-full bg-luxury-gold flex items-center justify-center text-white font-bold flex-shrink-0 text-sm">ط</div><div class="bg-luxury-gold/10 p-3 rounded-lg flex-1 text-right"><p class="font-arabic text-lg text-luxury-purple text-arabic">الطَّالِب: أَسْكُنُ فِي كُورُوب. رَقْمُ هَاتِفِي 08123456789.</p><p class="text-xs text-luxury-purple/70 mt-1">Siswa: Saya tinggal di Curup. Nomor HP saya 08123456789.</p></div></div>
+                </div>
+            </div>
+
+            <!-- Dialog 2: Perkenalan Lengkap -->
+            <div class="glass-card p-6 rounded-xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-serif text-xl font-bold text-luxury-purple">Dialog 2: Perkenalan Lengkap di Sekolah Baru</h3>
+                    <button onclick="speakArabic('فَاطِمَة: مَرْحَبًا! مَا اسْمُكِ؟ سَارَة: أَهْلًا! اسْمِي سَارَة بِنْتُ أَحْمَد. وََلِدْتُ فِي عِشْرِينَ مَارِس 2010. فَاطِمَة: مِنْ أَيْنَ أَنْتِ؟ سَارَة: أَنَا مِنْ جَاكَرْتَا. وَنَحْنُ انْتَقَلْنَا إِلَى كُورُوب. فَاطِمَة: مَا هِوَايَتُكِ؟ سَارَة: هِوَايَتِي الرَّسْمُ وَالْقِرَاءَةُ. وَمَا هِوَايَتُكِ؟ فَاطِمَة: هِوَايَتِي كُرَةُ السَّلَّة. تَشَرَّفْنَا! سَارَة: تَشَرَّفْنَا أَيْضًا.')" class="px-3 py-1.5 bg-luxury-gold text-white rounded-lg text-sm hover:bg-luxury-purple">🔊 Putar</button>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex gap-3"><div class="w-10 h-10 rounded-full bg-luxury-purple flex items-center justify-center text-white font-bold flex-shrink-0 text-sm">ف</div><div class="bg-luxury-pink p-3 rounded-lg flex-1"><p class="font-arabic text-lg text-luxury-purple text-arabic">فَاطِمَة: مَرْحَبًا! مَا اسْمُكِ؟</p><p class="text-xs text-luxury-purple/70 mt-1">Fatimah: Halo! Siapa namamu?</p></div></div>
+                    <div class="flex gap-3 flex-row-reverse"><div class="w-10 h-10 rounded-full bg-luxury-gold flex items-center justify-center text-white font-bold flex-shrink-0 text-sm">س</div><div class="bg-luxury-gold/10 p-3 rounded-lg flex-1 text-right"><p class="font-arabic text-lg text-luxury-purple text-arabic">سَارَة: أَهْلًا! اسْمِي سَارَة بِنْتُ أَحْمَد. وُلِدْتُ فِي عِشْرِينَ مَارِس 2010.</p><p class="text-xs text-luxury-purple/70 mt-1">Sara: Hai! Namaku Sara binti Ahmad. Saya lahir pada 20 Maret 2010.</p></div></div>
+                    <div class="flex gap-3"><div class="w-10 h-10 rounded-full bg-luxury-purple flex items-center justify-center text-white font-bold flex-shrink-0 text-sm">ف</div><div class="bg-luxury-pink p-3 rounded-lg flex-1"><p class="font-arabic text-lg text-luxury-purple text-arabic">فَاطِمَة: مِنْ أَيْنَ أَنْتِ؟</p><p class="text-xs text-luxury-purple/70 mt-1">Fatimah: Kamu dari mana?</p></div></div>
+                    <div class="flex gap-3 flex-row-reverse"><div class="w-10 h-10 rounded-full bg-luxury-gold flex items-center justify-center text-white font-bold flex-shrink-0 text-sm">س</div><div class="bg-luxury-gold/10 p-3 rounded-lg flex-1 text-right"><p class="font-arabic text-lg text-luxury-purple text-arabic">سَارَة: أَنَا مِنْ جَاكَرْتَا. وَنَحْنُ انْتَقَلْنَا إِلَى كُورُوب.</p><p class="text-xs text-luxury-purple/70 mt-1">Sara: Aku dari Jakarta. Dan kami pindah ke Curup.</p></div></div>
+                    <div class="flex gap-3"><div class="w-10 h-10 rounded-full bg-luxury-purple flex items-center justify-center text-white font-bold flex-shrink-0 text-sm">ف</div><div class="bg-luxury-pink p-3 rounded-lg flex-1"><p class="font-arabic text-lg text-luxury-purple text-arabic">فَاطِمَة: مَا هِوَايَتُكِ؟</p><p class="text-xs text-luxury-purple/70 mt-1">Fatimah: Apa hobimu?</p></div></div>
+                    <div class="flex gap-3 flex-row-reverse"><div class="w-10 h-10 rounded-full bg-luxury-gold flex items-center justify-center text-white font-bold flex-shrink-0 text-sm">س</div><div class="bg-luxury-gold/10 p-3 rounded-lg flex-1 text-right"><p class="font-arabic text-lg text-luxury-purple text-arabic">سَارَة: هِوَايَتِي الرَّسْمُ وَالْقِرَاءَةُ. تَشَرَّفْنَا!</p><p class="text-xs text-luxury-purple/70 mt-1">Sara: Hobiku menggambar dan membaca. Senang berkenalan!</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- H. 4 Keterampilan -->
+    <section id="maharah" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="font-serif text-3xl font-bold text-luxury-purple mb-8 text-center">Arba'u Maharat <span class="gold-gradient-text">(4 Keterampilan)</span></h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Istima' -->
+                <div class="glass-card p-6 rounded-xl hover-lift">
+                    <div class="flex items-center gap-3 mb-4"><div class="w-12 h-12 bg-luxury-purple rounded-full flex items-center justify-center text-white text-xl">👂</div><h3 class="font-serif text-xl font-bold text-luxury-purple">Istima' (Menyimak)</h3></div>
+                    <p class="text-sm text-luxury-purple/70 mb-3">Dengarkan audio biodata berikut, lalu isi data yang diminta. <span class="text-xs text-luxury-gold bg-luxury-purple/10 px-2 py-0.5 rounded italic">Naskah disembunyikan</span></p>
+                    <button onclick="speakArabic('اسْمِي يَحْيَى بْنُ سَعِيد. وُلِدْتُ فِي خَمْسَةِ يُونِيو 2009. أَسْكُنُ فِي بِنجكولو. وَالِدِي مُهَنْدِسٌ. رَقْمُ هَاتِفِي 08234567890.')" class="w-full px-4 py-2 bg-luxury-gold text-white rounded hover:bg-luxury-purple transition-colors mb-3 flex items-center justify-center gap-2">🔊 Putar Audio</button>
+                    <div class="space-y-2">
+                        <p class="font-semibold text-sm">1. Kapan pembicara lahir?</p>
+                        <input type="text" id="istima-1" class="w-full p-2 border border-luxury-purple/30 rounded text-sm" placeholder="Jawaban...">
+                        <p class="font-semibold text-sm">2. Apa pekerjaan ayahnya?</p>
+                        <input type="text" id="istima-2" class="w-full p-2 border border-luxury-purple/30 rounded text-sm" placeholder="Jawaban...">
+                    </div>
+                    <button onclick="checkIstima()" class="mt-3 px-4 py-2 bg-luxury-purple text-white rounded text-sm hover:bg-luxury-purpleLight">Periksa</button>
+                    <div id="istima-feedback" class="mt-2 text-sm hidden"></div>
+                </div>
+
+                <!-- Kalam -->
+                <div class="glass-card p-6 rounded-xl hover-lift">
+                    <div class="flex items-center gap-3 mb-4"><div class="w-12 h-12 bg-luxury-gold rounded-full flex items-center justify-center text-white text-xl">🗣️</div><h3 class="font-serif text-xl font-bold text-luxury-purple">Kalam (Berbicara)</h3></div>
+                    <p class="text-sm text-luxury-purple/70 mb-3">Perkenalkan diri Anda dengan menyebutkan identitas lengkap (minimal 6 kalimat).</p>
+                    <div class="bg-luxury-pink p-3 rounded text-xs text-luxury-purple/70 mb-3">
+                        <strong>Panduan:</strong> Nama lengkap, tanggal lahir, alamat, nama ayah, pekerjaan ayah, hobi.
+                    </div>
+                    <textarea id="kalam-script" class="w-full p-2 border border-luxury-purple/30 rounded text-sm min-h-[80px] font-arabic text-arabic" placeholder="اُذْكُرْ بَيَانَاتِكَ الشَّخْصِيَّة..."></textarea>
+                    <div class="flex gap-2 mt-3">
+                        <button onclick="speakArabic(document.getElementById('kalam-script').value)" class="flex-1 px-4 py-2 bg-luxury-gold text-white rounded text-sm hover:bg-luxury-purple">🔊 Dengarkan</button>
+                        <button onclick="document.getElementById('rubrik-modal').classList.remove('hidden')" class="flex-1 px-4 py-2 border border-luxury-purple text-luxury-purple rounded text-sm hover:bg-luxury-purple hover:text-white">📋 Rubrik</button>
+                    </div>
+                </div>
+
+                <!-- Qira'ah -->
+                <div class="glass-card p-6 rounded-xl hover-lift">
+                    <div class="flex items-center gap-3 mb-4"><div class="w-12 h-12 bg-luxury-purple rounded-full flex items-center justify-center text-white text-xl">📖</div><h3 class="font-serif text-xl font-bold text-luxury-purple">Qira'ah (Membaca)</h3></div>
+                    <p class="text-sm text-luxury-purple/70 mb-3">Bacalah biodata berikut dengan pelafalan yang benar:</p>
+                    <div class="bg-luxury-pink p-4 rounded font-arabic text-xl text-luxury-purple text-arabic leading-loose mb-3">
+                        اِسْمِي مَرْيَم بِنْتُ مُحَمَّد. وُلِدْتُ فِي عَشْرَةِ سِبْتَمْبَر 2009. أَسْكُنُ فِي كُورُوب. وَالِدِي طَبِيبٌ فِي الْمُسْتَشْفَى. وَوَالِدَتِي مُدَرِّسَةٌ. لِي أَخٌ وَاحِدٌ وَاسْمُهُ يُوسُف. هِوَايَتِي الْقِرَاءَةُ وَالرَّسْمُ.
+                    </div>
+                    <button onclick="speakArabic('اِسْمِي مَرْيَم بِنْتُ مُحَمَّد. وُلِدْتُ فِي عَشْرَةِ سِبْتَمْبَر 2009. أَسْكُنُ فِي كُورُوب. وَالِدِي طَبِيبٌ فِي الْمُسْتَشْفَى. وَوَالِدَتِي مُدَرِّسَةٌ. لِي أَخٌ وَاحِدٌ وَاسْمُهُ يُوسُف. هِوَايَتِي الْقِرَاءَةُ وَالرَّسْمُ.')" class="w-full px-4 py-2 bg-luxury-gold text-white rounded hover:bg-luxury-purple transition-colors flex items-center justify-center gap-2">🔊 Dengarkan Contoh</button>
+                </div>
+
+                <!-- Kitabah -->
+                <div class="glass-card p-6 rounded-xl hover-lift">
+                    <div class="flex items-center gap-3 mb-4"><div class="w-12 h-12 bg-luxury-gold rounded-full flex items-center justify-center text-white text-xl">✍️</div><h3 class="font-serif text-xl font-bold text-luxury-purple">Kitabah (Menulis)</h3></div>
+                    <p class="text-sm text-luxury-purple/70 mb-3">Tulislah paragraf identitas diri dalam bahasa Arab (minimal 6 kalimat).</p>
+                    <textarea id="kitabah-area" class="w-full p-2 border border-luxury-purple/30 rounded text-sm min-h-[80px] font-arabic text-arabic" placeholder="اُكْتُبْ فِقْرَةً عَنْ بَيَانَاتِكَ الشَّخْصِيَّة..."></textarea>
+                    <div class="flex gap-2 mt-3">
+                        <button onclick="saveKitabah()" class="flex-1 px-4 py-2 bg-luxury-purple text-white rounded text-sm hover:bg-luxury-purpleLight">💾 Simpan</button>
+                        <button onclick="copyKitabah()" class="flex-1 px-4 py-2 border border-luxury-gold text-luxury-gold rounded text-sm hover:bg-luxury-gold hover:text-white">📋 Salin</button>
+                    </div>
+                    <div id="kitabah-saved" class="mt-2 text-sm text-green-600 hidden">✓ Tersimpan di perangkat Anda</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- I. Kartu Identitas Digital -->
+    <section id="id-card" class="py-16 bg-luxury-pinkDark/30">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="font-serif text-3xl font-bold text-luxury-purple mb-2 text-center">Kartu <span class="gold-gradient-text">Identitas Digital</span></h2>
+            <p class="text-center text-luxury-purple/60 mb-8 text-sm">Isi data identitas Anda. Data tersimpan lokal di perangkat. Gunakan contoh rekaan, bukan data pribadi sensitif.</p>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Kartu Preview -->
+                <div class="id-card rounded-2xl p-8 shadow-2xl">
+                    <div class="relative z-10 pt-12">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-20 h-20 rounded-full bg-luxury-gold/30 border-4 border-white flex items-center justify-center text-3xl">🪪</div>
+                            <div>
+                                <h3 class="font-serif text-xl font-bold text-luxury-purple" id="id-name">Nama Lengkap</h3>
+                                <p class="text-luxury-gold text-xs" id="id-class">Kelas / Sekolah</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div class="bg-white/70 p-2 rounded"><span class="text-luxury-purple/60">Nama Arab:</span><p class="font-arabic text-arabic text-luxury-purple" id="id-arab-name">—</p></div>
+                            <div class="bg-white/70 p-2 rounded"><span class="text-luxury-purple/60">Tanggal Lahir:</span><p class="font-arabic text-arabic text-luxury-purple" id="id-birth">—</p></div>
+                            <div class="bg-white/70 p-2 rounded"><span class="text-luxury-purple/60">Alamat:</span><p class="font-arabic text-arabic text-luxury-purple" id="id-address">—</p></div>
+                            <div class="bg-white/70 p-2 rounded"><span class="text-luxury-purple/60">No. HP:</span><p class="font-arabic text-arabic text-luxury-purple" id="id-phone">—</p></div>
+                            <div class="bg-white/70 p-2 rounded"><span class="text-luxury-purple/60">Ayah:</span><p class="font-arabic text-arabic text-luxury-purple" id="id-father">—</p></div>
+                            <div class="bg-white/70 p-2 rounded"><span class="text-luxury-purple/60">Hobi:</span><p class="font-arabic text-arabic text-luxury-purple" id="id-hobby">—</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="glass-card p-6 rounded-xl">
+                    <h4 class="font-bold text-luxury-purple mb-4">📝 Isi Data (Gunakan contoh rekaan):</h4>
+                    <div class="space-y-3">
+                        <div><label class="text-xs font-semibold text-luxury-purple">Nama (Arab):</label><input type="text" id="in-name" class="form-input w-full p-2 border border-luxury-purple/30 rounded font-arabic text-arabic" placeholder="مُحَمَّدُ بْنُ خَالِد" oninput="updateIdCard()"></div>
+                        <div><label class="text-xs font-semibold text-luxury-purple">Kelas:</label><input type="text" id="in-class" class="form-input w-full p-2 border border-luxury-purple/30 rounded" placeholder="X MA Curup" oninput="updateIdCard()"></div>
+                        <div><label class="text-xs font-semibold text-luxury-purple">Tanggal Lahir (Arab):</label><input type="text" id="in-birth" class="form-input w-full p-2 border border-luxury-purple/30 rounded font-arabic text-arabic" placeholder="خَمْسَةَ عَشَرَ يَنَايِر 2010" oninput="updateIdCard()"></div>
+                        <div><label class="text-xs font-semibold text-luxury-purple">Alamat (Arab):</label><input type="text" id="in-address" class="form-input w-full p-2 border border-luxury-purple/30 rounded font-arabic text-arabic" placeholder="كُورُوب" oninput="updateIdCard()"></div>
+                        <div><label class="text-xs font-semibold text-luxury-purple">No. HP (contoh):</label><input type="text" id="in-phone" class="form-input w-full p-2 border border-luxury-purple/30 rounded font-arabic text-arabic" placeholder="08123456789" oninput="updateIdCard()"></div>
+                        <div><label class="text-xs font-semibold text-luxury-purple">Nama Ayah (Arab):</label><input type="text" id="in-father" class="form-input w-full p-2 border border-luxury-purple/30 rounded font-arabic text-arabic" placeholder="خَالِد" oninput="updateIdCard()"></div>
+                        <div><label class="text-xs font-semibold text-luxury-purple">Hobi (Arab):</label><input type="text" id="in-hobby" class="form-input w-full p-2 border border-luxury-purple/30 rounded font-arabic text-arabic" placeholder="القراءة" oninput="updateIdCard()"></div>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="saveIdCard()" class="flex-1 px-4 py-2 bg-luxury-purple text-white rounded hover:bg-luxury-purpleLight text-sm">💾 Simpan</button>
+                        <button onclick="printIdCard()" class="flex-1 px-4 py-2 border border-luxury-gold text-luxury-gold rounded hover:bg-luxury-gold hover:text-white text-sm">🖨️ Cetak</button>
+                        <button onclick="clearIdCard()" class="flex-1 px-4 py-2 border border-luxury-purple text-luxury-purple rounded hover:bg-luxury-purple hover:text-white text-sm">🗑️</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- J. Formulir Biodata Interaktif -->
+    <section id="formulir" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="font-serif text-3xl font-bold text-luxury-purple mb-2 text-center">Formulir <span class="gold-gradient-text">Biodata Interaktif</span></h2>
+            <p class="text-center text-luxury-purple/60 mb-8 text-sm">Isi formulir berikut. Sistem akan memeriksa kelengkapan data. Gunakan contoh rekaan.</p>
+            
+            <div class="glass-card p-6 rounded-xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-luxury-purple">📋 Formulir Pendaftaran Siswa</h3>
+                    <div class="text-xs font-bold text-luxury-gold bg-luxury-purple/10 px-3 py-1 rounded-full">
+                        Terisi: <span id="form-progress">0</span>/10
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div><label class="text-xs font-semibold text-luxury-purple">Nama Lengkap (Arab) *</label><input type="text" id="f-name" class="form-input w-full p-2 border border-luxury-purple/30 rounded font-arabic text-arabic" placeholder="..." oninput="checkForm()"></div>
+                    <div><label class="text-xs font-semibold text-luxury-purple">Nama Panggilan (Arab)</label><input type="text" id="f-nickname" class="form-input w-full p-2 border border-luxury-purple/30 rounded font-arabic text-arabic" placeholder="..." oninput="checkForm()"></div>
+                    <div><label class="text-xs font-semibold text-luxury-purple">Tempat Lahir (Arab) *</label><input type="text" id="f-birthplace" class="form-input w-full p-2 border border-luxury-purple/30 rounded font-arabic text-arabic" placeholder="..." oninput="checkForm()"></div>
+                    <div><label class="text-xs font-semibold text-luxury-purple">Tanggal Lahir *</label>
+                        <div class="flex gap-1">
+                            <input type="number" id="f-day" min="1" max="31" class="form-input w-1/3 p-2 border border-luxury-purple/30 rounded text-center" placeholder="Hari" oninput="checkForm()">
+                            <select id="f-month" class="form-input w-2/3 p-2 border border-luxury-purple/30 rounded" onchange="checkForm()">
+                                <option value="">-- Bulan --</option>
+                                <option value="يَنَايِر">يناير (Jan)</option>
+                                <option value="فِبْرَايِر">فبراير (Feb)</option>
+                                <option value="مَارِس">مارس (Mar)</option>
+                                <option value="أَبْرِيل">أبريل (Apr)</option>
+                                <option value="مَايُو">مايو (Mei)</option>
+                                <option value="يُونِيُو">يونيو (Jun)</option>
+                                <option value="يُولِيُو">يوليو (Jul)</option>
+                                <option value="أَغُسْطُس">أغسطس (Ags)</option>
+                                <option value="سِبْتَمْبَر">سبتمبر (Sep)</option>
+                                <option value="أُكْتُوْبَر">أكتوبر (Okt)</option>
+                                <option value="نُوَفَمْبَر">نوفمبر (Nov)</option>
+                                <option value="دِيسَمْبَر">ديسمبر (Des)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div><label class="text-xs font-semibold text-luxury-purple">Alamat (Arab) *</label><input type="text" id="f-address" class="form-input w-full p-2 border border-luxury-purple/30 rounded font-arabic text-arabic" placeholder="..." oninput="checkForm()"></div>
+                    <div><label class="text-xs font-semibold text-luxury-purple">No. HP (contoh)</label><input type="text" id="f-phone" class="form-input w-full p-2 border border-luxury-purple/30 rounded font-arabic text-arabic" placeholder="0812..." oninput="checkForm()"></div>
+                    <div><label class="text-xs font-semibold text-luxury-purple">Nama Ayah (Arab) *</label><input type="text" id="f-father" class="form-input w-full p-2 border border-luxury-purple/30 rounded font-arabic text-arabic" placeholder="..." oninput="checkForm()"></div>
+                    <div><label class="text-xs font-semibold text-luxury-purple">Pekerjaan Ayah *</label><input type="text" id="f-fjob" class="form-input w-full p-2 border border-luxury-purple/30 rounded font-arabic text-arabic" placeholder="..." oninput="checkForm()"></div>
+                    <div><label class="text-xs font-semibold text-luxury-purple">Hobi (Arab) *</label><input type="text" id="f-hobby" class="form-input w-full p-2 border border-luxury-purple/30 rounded font-arabic text-arabic" placeholder="..." oninput="checkForm()"></div>
+                    <div><label class="text-xs font-semibold text-luxury-purple">Kelas</label><input type="text" id="f-class" class="form-input w-full p-2 border border-luxury-purple/30 rounded" placeholder="X MA" oninput="checkForm()"></div>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-6">
+                    <button onclick="validateForm()" class="px-6 py-2 bg-luxury-purple text-white rounded hover:bg-luxury-purpleLight text-sm">✓ Periksa Kelengkapan</button>
+                    <button onclick="copyForm()" class="px-6 py-2 border border-luxury-gold text-luxury-gold rounded hover:bg-luxury-gold hover:text-white text-sm">📋 Salin Data</button>
+                    <button onclick="clearForm()" class="px-6 py-2 border border-luxury-purple text-luxury-purple rounded hover:bg-luxury-purple hover:text-white text-sm">🗑️ Kosongkan</button>
+                    <button onclick="printForm()" class="px-6 py-2 bg-luxury-gold text-white rounded hover:bg-luxury-purple text-sm">🖨️ Cetak</button>
+                </div>
+                <div id="form-feedback" class="mt-4 text-sm hidden"></div>
+                <div id="form-result" class="mt-4 p-4 bg-luxury-pink rounded hidden">
+                    <h4 class="font-bold text-luxury-purple mb-2">📄 Hasil Formulir:</h4>
+                    <div id="form-text" class="font-arabic text-arabic text-luxury-purple text-lg leading-loose"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- K. Latihan Interaktif -->
+    <section id="latihan" class="py-16 bg-luxury-pinkDark/30">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="font-serif text-3xl font-bold text-luxury-purple mb-2 text-center">Latihan <span class="gold-gradient-text">Interaktif</span></h2>
+            <p class="text-center text-luxury-purple/60 mb-10 text-sm">Kerjakan latihan di bawah ini. Kunci jawaban akan muncul setelah menekan tombol "Periksa".</p>
+
+            <!-- Latihan 1: Pilihan Ganda -->
+            <div class="glass-card p-6 rounded-xl mb-8">
+                <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 flex items-center gap-2">
+                    <span class="bg-luxury-gold text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">1</span>
+                    Pilihan Ganda
+                </h3>
+                <div class="space-y-6" id="latihan-mcq">
+                    <div class="mcq-item" data-correct="b">
+                        <p class="font-semibold mb-3">1. Arti dari <span class="font-arabic text-arabic text-luxury-purple">تَارِيخُ مِيلَادِي</span> adalah...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 p-3 rounded border border-luxury-purple/20 cursor-pointer hover:bg-luxury-pink"><input type="radio" name="lq1" value="a" class="accent-luxury-purple"> <span>Nomor teleponku</span></label>
+                            <label class="flex items-center gap-3 p-3 rounded border border-luxury-purple/20 cursor-pointer hover:bg-luxury-pink"><input type="radio" name="lq1" value="b" class="accent-luxury-purple"> <span>Tanggal lahirku</span></label>
+                            <label class="flex items-center gap-3 p-3 rounded border border-luxury-purple/20 cursor-pointer hover:bg-luxury-pink"><input type="radio" name="lq1" value="c" class="accent-luxury-purple"> <span>Alamatku</span></label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded text-sm font-semibold"></div>
+                    </div>
+                    <div class="mcq-item" data-correct="c">
+                        <p class="font-semibold mb-3">2. Angka Arab untuk "7" adalah...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 p-3 rounded border border-luxury-purple/20 cursor-pointer hover:bg-luxury-pink"><input type="radio" name="lq2" value="a" class="accent-luxury-purple"> <span class="font-arabic text-arabic">٥</span></label>
+                            <label class="flex items-center gap-3 p-3 rounded border border-luxury-purple/20 cursor-pointer hover:bg-luxury-pink"><input type="radio" name="lq2" value="b" class="accent-luxury-purple"> <span class="font-arabic text-arabic">٩</span></label>
+                            <label class="flex items-center gap-3 p-3 rounded border border-luxury-purple/20 cursor-pointer hover:bg-luxury-pink"><input type="radio" name="lq2" value="c" class="accent-luxury-purple"> <span class="font-arabic text-arabic">٧</span></label>
+                        </div>
+                        <div class="feedback hidden mt-3 p-3 rounded text-sm font-semibold"></div>
+                    </div>
+                </div>
+                <button onclick="checkLatihanMCQ()" class="mt-6 px-6 py-2 bg-luxury-purple text-white rounded hover:bg-luxury-purpleLight">Periksa Jawaban</button>
+                <div id="latihan-mcq-score" class="mt-4 font-bold text-luxury-gold hidden"></div>
+            </div>
+
+            <!-- Latihan 2: Menjodohkan Bulan -->
+            <div class="glass-card p-6 rounded-xl mb-8">
+                <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 flex items-center gap-2">
+                    <span class="bg-luxury-gold text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">2</span>
+                    Menjodohkan Nama Bulan
+                </h3>
+                <p class="mb-4 text-sm text-luxury-purple/70">Klik nama bulan Arab, lalu klik nomor bulan yang sesuai.</p>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="space-y-2" id="match-month-ar">
+                        <button onclick="selectMatchLatihan(this, 'ar')" data-id="3" class="match-btn w-full p-3 bg-luxury-purple text-white rounded font-arabic text-arabic text-lg">مَارِس</button>
+                        <button onclick="selectMatchLatihan(this, 'ar')" data-id="7" class="match-btn w-full p-3 bg-luxury-purple text-white rounded font-arabic text-arabic text-lg">يُولِيُو</button>
+                        <button onclick="selectMatchLatihan(this, 'ar')" data-id="10" class="match-btn w-full p-3 bg-luxury-purple text-white rounded font-arabic text-arabic text-lg">أُكْتُوْبَر</button>
+                    </div>
+                    <div class="space-y-2" id="match-month-num">
+                        <button onclick="selectMatchLatihan(this, 'num')" data-id="10" class="match-btn w-full p-3 bg-luxury-pink text-luxury-purple rounded">Bulan ke-10</button>
+                        <button onclick="selectMatchLatihan(this, 'num')" data-id="3" class="match-btn w-full p-3 bg-luxury-pink text-luxury-purple rounded">Bulan ke-3</button>
+                        <button onclick="selectMatchLatihan(this, 'num')" data-id="7" class="match-btn w-full p-3 bg-luxury-pink text-luxury-purple rounded">Bulan ke-7</button>
+                    </div>
+                </div>
+                <div id="match-latihan-score" class="mt-4 font-bold text-luxury-gold hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- L. Permainan -->
+    <section id="permainan" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="font-serif text-3xl font-bold text-luxury-purple mb-8 text-center">Permainan <span class="gold-gradient-text">Edukatif</span></h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- 1. Identity Detective -->
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 text-center">🕵️ Identity Detective</h3>
+                    <p class="text-center text-sm text-luxury-purple/60 mb-4">Bacalah petunjuk, tebak identitas tokoh</p>
+                    <div class="text-center">
+                        <div class="bg-luxury-pink p-4 rounded-lg mb-4">
+                            <p class="text-xs text-luxury-purple/60 mb-1">Petunjuk:</p>
+                            <p class="font-arabic text-lg text-luxury-purple text-arabic leading-loose" id="detective-clue">وُلِدَ فِي عِشْرِينَ يَنَايِر. هِوَايَتُهُ كُرَةُ الْقَدَم. وَالِدُهُ طَبِيب.</p>
+                        </div>
+                        <p class="text-sm mb-3">Siapakah dia?</p>
+                        <div class="grid grid-cols-2 gap-2" id="detective-options"></div>
+                        <div id="detective-feedback" class="mt-3 text-sm font-semibold hidden"></div>
+                        <div class="mt-3 text-sm"><span class="font-bold text-luxury-gold">Skor: <span id="detective-score">0</span>/<span id="detective-total">0</span></span></div>
+                        <button onclick="nextDetective()" class="mt-3 px-4 py-2 bg-luxury-gold text-white rounded text-sm hover:bg-luxury-purple">Petunjuk Berikutnya</button>
+                    </div>
+                </div>
+
+                <!-- 2. Month Challenge -->
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 text-center">📅 Month Challenge</h3>
+                    <p class="text-center text-sm text-luxury-purple/60 mb-4">Pilih nama bulan Arab yang sesuai</p>
+                    <div class="text-center">
+                        <div class="bg-luxury-purple text-white p-4 rounded-lg mb-4">
+                            <p class="text-xs text-luxury-gold mb-1">Bulan ke-5 dalam setahun:</p>
+                            <p class="text-3xl font-bold" id="month-challenge-num">5</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2" id="month-challenge-options"></div>
+                        <div id="month-challenge-feedback" class="mt-3 text-sm font-semibold hidden"></div>
+                        <div class="mt-3 text-sm"><span class="font-bold text-luxury-gold">Skor: <span id="month-score">0</span>/<span id="month-total">0</span></span></div>
+                        <button onclick="nextMonthChallenge()" class="mt-3 px-4 py-2 bg-luxury-gold text-white rounded text-sm hover:bg-luxury-purple">Soal Berikutnya</button>
+                    </div>
+                </div>
+
+                <!-- 3. Arabic Number Match -->
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 text-center">🔢 Arabic Number Match</h3>
+                    <p class="text-center text-sm text-luxury-purple/60 mb-4">Cocokkan angka Arab Timur dengan Latin</p>
+                    <div class="grid grid-cols-4 gap-2" id="number-match-grid"></div>
+                    <div class="text-center mt-4">
+                        <button onclick="initNumberMatch()" class="px-4 py-2 bg-luxury-gold text-white rounded text-sm hover:bg-luxury-purple">Acak Ulang</button>
+                        <span id="number-match-score" class="ml-4 text-sm font-bold text-luxury-purple">Pasangan: 0/6</span>
+                    </div>
+                </div>
+
+                <!-- 4. Identity Card Puzzle -->
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 text-center">🪪 Identity Card Puzzle</h3>
+                    <p class="text-center text-sm text-luxury-purple/60 mb-4">Susun data identitas dengan menyeret ke slot yang benar</p>
+                    <div class="space-y-2 mb-4">
+                        <div class="puzzle-slot p-2 border-2 border-dashed border-luxury-gold rounded min-h-[40px] flex items-center" data-order="1" data-field="name"><span class="text-xs text-gray-400 italic slot-placeholder">Nama</span></div>
+                        <div class="puzzle-slot p-2 border-2 border-dashed border-luxury-gold rounded min-h-[40px] flex items-center" data-order="2" data-field="birth"><span class="text-xs text-gray-400 italic slot-placeholder">Tanggal Lahir</span></div>
+                        <div class="puzzle-slot p-2 border-2 border-dashed border-luxury-gold rounded min-h-[40px] flex items-center" data-order="3" data-field="address"><span class="text-xs text-gray-400 italic slot-placeholder">Alamat</span></div>
+                        <div class="puzzle-slot p-2 border-2 border-dashed border-luxury-gold rounded min-h-[40px] flex items-center" data-order="4" data-field="hobby"><span class="text-xs text-gray-400 italic slot-placeholder">Hobi</span></div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 justify-center" id="id-pieces">
+                        <div class="puzzle-piece draggable px-3 py-2 bg-luxury-purple text-white rounded font-arabic text-arabic text-sm" draggable="true" data-order="3" data-field="address">كُورُوب</div>
+                        <div class="puzzle-piece draggable px-3 py-2 bg-luxury-purple text-white rounded font-arabic text-arabic text-sm" draggable="true" data-order="1" data-field="name">أَحْمَد</div>
+                        <div class="puzzle-piece draggable px-3 py-2 bg-luxury-purple text-white rounded font-arabic text-arabic text-sm" draggable="true" data-order="4" data-field="hobby">القِرَاءَة</div>
+                        <div class="puzzle-piece draggable px-3 py-2 bg-luxury-purple text-white rounded font-arabic text-arabic text-sm" draggable="true" data-order="2" data-field="birth">يَنَايِر 2010</div>
+                    </div>
+                    <button onclick="checkIdPuzzle()" class="mt-3 px-4 py-2 bg-luxury-purple text-white rounded text-sm hover:bg-luxury-purpleLight">Periksa</button>
+                    <button onclick="resetIdPuzzle()" class="ml-2 px-4 py-2 border border-luxury-gold text-luxury-gold rounded text-sm hover:bg-luxury-gold hover:text-white">Ulangi</button>
+                    <div id="id-puzzle-feedback" class="mt-2 text-sm font-semibold hidden"></div>
+                </div>
+
+                <!-- 5. Idhafah Builder -->
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 text-center">🔗 Idhafah Builder</h3>
+                    <p class="text-center text-sm text-luxury-purple/60 mb-4">Pilih pasangan idhafah yang benar</p>
+                    <div class="text-center">
+                        <div class="bg-luxury-pink p-4 rounded-lg mb-4">
+                            <p class="text-xs text-luxury-purple/60 mb-1">Bentuklah idhafah "Namaku":</p>
+                            <p class="font-arabic text-3xl text-luxury-purple text-arabic" id="idhafah-prompt">اسم + ي</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2" id="idhafah-options"></div>
+                        <div id="idhafah-feedback" class="mt-3 text-sm font-semibold hidden"></div>
+                        <div class="mt-3 text-sm"><span class="font-bold text-luxury-gold">Skor: <span id="idhafah-score">0</span>/<span id="idhafah-total">0</span></span></div>
+                        <button onclick="nextIdhafah()" class="mt-3 px-4 py-2 bg-luxury-gold text-white rounded text-sm hover:bg-luxury-purple">Soal Berikutnya</button>
+                    </div>
+                </div>
+
+                <!-- 6. Form Challenge -->
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 text-center">📋 Form Challenge</h3>
+                    <p class="text-center text-sm text-luxury-purple/60 mb-4">Pilih field formulir yang sesuai dengan pertanyaan</p>
+                    <div class="text-center">
+                        <div class="bg-luxury-purple text-white p-4 rounded-lg mb-4">
+                            <p class="text-xs text-luxury-gold mb-1">Pertanyaan:</p>
+                            <p class="font-arabic text-2xl text-arabic" id="form-question">مَتَى وُلِدْتَ؟</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2" id="form-options"></div>
+                        <div id="form-challenge-feedback" class="mt-3 text-sm font-semibold hidden"></div>
+                        <div class="mt-3 text-sm"><span class="font-bold text-luxury-gold">Skor: <span id="form-challenge-score">0</span>/<span id="form-challenge-total">0</span></span></div>
+                        <button onclick="nextFormChallenge()" class="mt-3 px-4 py-2 bg-luxury-gold text-white rounded text-sm hover:bg-luxury-purple">Soal Berikutnya</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- M. Rangkuman -->
+    <section id="rangkuman" class="py-16 bg-luxury-pinkDark/30">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="font-serif text-3xl font-bold text-luxury-purple mb-8 text-center">Rangkuman <span class="gold-gradient-text">Materi</span></h2>
+            <div class="glass-card p-8 rounded-xl shadow-soft">
+                <ul class="space-y-3 text-luxury-purple/80">
+                    <li class="flex gap-3"><span class="text-luxury-gold">✦</span><span>Bab ini memperkenalkan 25 kosakata identitas pribadi, 12 nama bulan, dan angka Arab 1-12.</span></li>
+                    <li class="flex gap-3"><span class="text-luxury-gold">✦</span><span><strong>Idhafah</strong> adalah penggabungan dua isim (مُضَاف + مُضَاف إِلَيْهِ) untuk menunjukkan kepemilikan, seperti <span class="font-arabic text-arabic">اسْمِي</span>, <span class="font-arabic text-arabic">وَالِدِي</span>.</span></li>
+                    <li class="flex gap-3"><span class="text-luxury-gold">✦</span><span>Perbedaan idhafah dan na'at-man'ut: idhafah tidak menggunakan alif-lam pada mudhaf, sedangkan na'at-man'ut keduanya sama-sama ma'rifat atau nakirah.</span></li>
+                    <li class="flex gap-3"><span class="text-luxury-gold">✦</span><span>Fi'il <span class="font-arabic text-arabic">وُلِدَ</span> (lahir) berubah sesuai dhamir: <span class="font-arabic text-arabic">وُلِدْتُ</span> (saya lahir), <span class="font-arabic text-arabic">وُلِدْتَ</span> (kamu lk lahir), <span class="font-arabic text-arabic">وُلِدْتِ</span> (kamu pr lahir).</span></li>
+                    <li class="flex gap-3"><span class="text-luxury-gold">✦</span><span>Angka Arab Timur (٠-٩) digunakan di negara Arab, angka Latin (0-9) di Indonesia.</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- N. Uji Formatif -->
+    <section id="uji-formatif" class="py-16 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-10">
+                <div class="inline-block px-4 py-1.5 bg-luxury-gold/20 text-luxury-purple text-xs font-bold tracking-widest uppercase rounded-full mb-3">التَّقْوِيمُ التَّكْوِينِيُّ</div>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-luxury-purple mb-3">Uji <span class="gold-gradient-text">Formatif</span> Bab 7</h2>
+                <p class="text-luxury-purple/70 max-w-2xl mx-auto">Evaluasi pemahaman Anda. Batas ketuntasan: <span class="font-bold text-luxury-gold">75 dari 100</span>.</p>
+                <div class="flex flex-wrap justify-center gap-3 mt-4 text-xs">
+                    <span class="px-3 py-1 bg-luxury-purple/10 text-luxury-purple rounded-full">📝 10 PG (50 poin)</span>
+                    <span class="px-3 py-1 bg-luxury-purple/10 text-luxury-purple rounded-full">🔗 5 Menjodohkan (25 poin)</span>
+                    <span class="px-3 py-1 bg-luxury-purple/10 text-luxury-purple rounded-full">✏️ 5 Melengkapi (25 poin)</span>
+                </div>
+            </div>
+
+            <div class="exam-container rounded-2xl p-6 md:p-10 shadow-soft">
+                <div class="mb-6 flex justify-between items-center text-sm">
+                    <span class="text-luxury-purple/70">Progres Pengerjaan:</span>
+                    <span class="font-bold text-luxury-gold" id="exam-progress-text">0 / 20 soal</span>
+                </div>
+                <div class="w-full bg-luxury-purple/10 rounded-full h-2 mb-8">
+                    <div id="exam-progress-bar" class="bg-luxury-gold h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+
+                <div class="mb-10">
+                    <h3 class="font-serif text-2xl font-bold text-luxury-purple mb-2 flex items-center gap-2">
+                        <span class="bg-luxury-gold text-white w-10 h-10 rounded-full flex items-center justify-center text-sm">١</span>
+                        Pilihan Ganda <span class="text-sm font-normal text-luxury-purple/60">(10 × 5 poin = 50)</span>
+                    </h3>
+                    <div class="space-y-5" id="exam-mcq"></div>
+                </div>
+
+                <div class="mb-10">
+                    <h3 class="font-serif text-2xl font-bold text-luxury-purple mb-2 flex items-center gap-2">
+                        <span class="bg-luxury-gold text-white w-10 h-10 rounded-full flex items-center justify-center text-sm">٢</span>
+                        Menjodohkan <span class="text-sm font-normal text-luxury-purple/60">(5 × 5 poin = 25)</span>
+                    </h3>
+                    <p class="text-sm text-luxury-purple/60 mb-6">Klik kata di kolom kiri, lalu klik pasangannya di kolom kanan.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="exam-matching">
+                        <div class="space-y-2">
+                            <p class="text-xs font-bold text-luxury-purple/70 uppercase tracking-wider mb-2">Kolom A</p>
+                            <button class="exam-match-btn w-full p-3 bg-luxury-purple text-white rounded-lg hover:bg-luxury-purpleLight transition-all font-arabic text-arabic text-lg text-center" data-pair="1" data-col="A">يَنَايِر</button>
+                            <button class="exam-match-btn w-full p-3 bg-luxury-purple text-white rounded-lg hover:bg-luxury-purpleLight transition-all font-arabic text-arabic text-lg text-center" data-pair="2" data-col="A">فِبْرَايِر</button>
+                            <button class="exam-match-btn w-full p-3 bg-luxury-purple text-white rounded-lg hover:bg-luxury-purpleLight transition-all font-arabic text-arabic text-lg text-center" data-pair="3" data-col="A">مَارِس</button>
+                            <button class="exam-match-btn w-full p-3 bg-luxury-purple text-white rounded-lg hover:bg-luxury-purpleLight transition-all font-arabic text-arabic text-lg text-center" data-pair="4" data-col="A">أَبْرِيل</button>
+                            <button class="exam-match-btn w-full p-3 bg-luxury-purple text-white rounded-lg hover:bg-luxury-purpleLight transition-all font-arabic text-arabic text-lg text-center" data-pair="5" data-col="A">مَايُو</button>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-xs font-bold text-luxury-purple/70 uppercase tracking-wider mb-2">Kolom B</p>
+                            <button class="exam-match-btn w-full p-3 bg-luxury-pink text-luxury-purple rounded-lg hover:bg-luxury-gold/30 transition-all text-center" data-pair="3" data-col="B">Maret (Bulan ke-3)</button>
+                            <button class="exam-match-btn w-full p-3 bg-luxury-pink text-luxury-purple rounded-lg hover:bg-luxury-gold/30 transition-all text-center" data-pair="5" data-col="B">Mei (Bulan ke-5)</button>
+                            <button class="exam-match-btn w-full p-3 bg-luxury-pink text-luxury-purple rounded-lg hover:bg-luxury-gold/30 transition-all text-center" data-pair="1" data-col="B">Januari (Bulan ke-1)</button>
+                            <button class="exam-match-btn w-full p-3 bg-luxury-pink text-luxury-purple rounded-lg hover:bg-luxury-gold/30 transition-all text-center" data-pair="4" data-col="B">April (Bulan ke-4)</button>
+                            <button class="exam-match-btn w-full p-3 bg-luxury-pink text-luxury-purple rounded-lg hover:bg-luxury-gold/30 transition-all text-center" data-pair="2" data-col="B">Februari (Bulan ke-2)</button>
+                        </div>
+                    </div>
+                    <div id="match-exam-feedback" class="mt-4 text-sm font-semibold text-center hidden"></div>
+                </div>
+
+                <div class="mb-10">
+                    <h3 class="font-serif text-2xl font-bold text-luxury-purple mb-2 flex items-center gap-2">
+                        <span class="bg-luxury-gold text-white w-10 h-10 rounded-full flex items-center justify-center text-sm">٣</span>
+                        Melengkapi Kalimat <span class="text-sm font-normal text-luxury-purple/60">(5 × 5 poin = 25)</span>
+                    </h3>
+                    <p class="text-xs text-luxury-purple/60 mb-4 italic">💡 Jawaban dapat ditulis dengan atau tanpa harakat.</p>
+                    <div class="space-y-5" id="exam-fill">
+                        <div class="exam-question glass-card p-5 rounded-lg" data-qid="fill1" data-correct="وُلِدْتُ" data-type="fill">
+                            <p class="font-semibold mb-3"><span class="text-luxury-gold font-bold">11.</span> أَنَا أَحْمَد. _______ فِي كُورُوب. (Saya lahir di Curup)</p>
+                            <input type="text" class="exam-fill-input w-full border-b-2 border-luxury-gold bg-transparent px-2 py-1 focus:outline-none focus:border-luxury-purple text-arabic font-arabic text-xl" placeholder="...">
+                            <div class="explanation hidden mt-3 p-3 bg-luxury-gold/10 rounded text-sm"></div>
+                        </div>
+                        <div class="exam-question glass-card p-5 rounded-lg" data-qid="fill2" data-correct="تَارِيخُ مِيلَادِي" data-type="fill">
+                            <p class="font-semibold mb-3"><span class="text-luxury-gold font-bold">12.</span> __________ فِي خَمْسَةَ عَشَرَ يَنَايِر. (Tanggal lahirku pada 15 Januari)</p>
+                            <input type="text" class="exam-fill-input w-full border-b-2 border-luxury-gold bg-transparent px-2 py-1 focus:outline-none focus:border-luxury-purple text-arabic font-arabic text-xl" placeholder="...">
+                            <div class="explanation hidden mt-3 p-3 bg-luxury-gold/10 rounded text-sm"></div>
+                        </div>
+                        <div class="exam-question glass-card p-5 rounded-lg" data-qid="fill3" data-correct="رَقْمُ هَاتِفِي" data-type="fill">
+                            <p class="font-semibold mb-3"><span class="text-luxury-gold font-bold">13.</span> __________ 08123456789. (Nomor teleponku 08123456789)</p>
+                            <input type="text" class="exam-fill-input w-full border-b-2 border-luxury-gold bg-transparent px-2 py-1 focus:outline-none focus:border-luxury-purple text-arabic font-arabic text-xl" placeholder="...">
+                            <div class="explanation hidden mt-3 p-3 bg-luxury-gold/10 rounded text-sm"></div>
+                        </div>
+                        <div class="exam-question glass-card p-5 rounded-lg" data-qid="fill4" data-correct="بِنْتُ" data-type="fill">
+                            <p class="font-semibold mb-3"><span class="text-luxury-gold font-bold">14.</span> اسْمِي فَاطِمَةُ _______ مُحَمَّد. (Namaku Fatimah binti Muhammad)</p>
+                            <input type="text" class="exam-fill-input w-full border-b-2 border-luxury-gold bg-transparent px-2 py-1 focus:outline-none focus:border-luxury-purple text-arabic font-arabic text-xl" placeholder="...">
+                            <div class="explanation hidden mt-3 p-3 bg-luxury-gold/10 rounded text-sm"></div>
+                        </div>
+                        <div class="exam-question glass-card p-5 rounded-lg" data-qid="fill5" data-correct="أُكْتُوْبَر" data-type="fill">
+                            <p class="font-semibold mb-3"><span class="text-luxury-gold font-bold">15.</span> وُلِدْتُ فِي عِشْرِينَ _______. (Saya lahir pada 20 Oktober)</p>
+                            <input type="text" class="exam-fill-input w-full border-b-2 border-luxury-gold bg-transparent px-2 py-1 focus:outline-none focus:border-luxury-purple text-arabic font-arabic text-xl" placeholder="...">
+                            <div class="explanation hidden mt-3 p-3 bg-luxury-gold/10 rounded text-sm"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-10">
+                    <button onclick="submitExam()" id="submit-exam-btn" class="px-10 py-4 bg-luxury-purple text-white font-bold rounded-lg hover:bg-luxury-purpleLight transition-all shadow-lg text-lg">✨ Selesaikan Ujian</button>
+                    <button onclick="resetExam()" id="reset-exam-btn" class="hidden ml-3 px-8 py-4 border-2 border-luxury-gold text-luxury-gold font-bold rounded-lg hover:bg-luxury-gold hover:text-white transition-all">🔄 Ulangi Ujian</button>
+                </div>
+
+                <div id="exam-result" class="hidden mt-10 p-8 rounded-2xl bg-white border-2 border-luxury-gold/30">
+                    <div class="text-center mb-6">
+                        <h3 class="font-serif text-2xl font-bold text-luxury-purple mb-4">Hasil Uji Formatif</h3>
+                        <div id="score-circle" class="score-circle pass mb-4"><span id="final-score">0</span></div>
+                        <p class="text-lg font-semibold" id="result-status">Memuat...</p>
+                        <p class="text-sm text-luxury-purple/60 mt-2" id="result-detail"></p>
+                    </div>
+                    <div id="recommendation" class="mt-6 p-5 rounded-lg hidden">
+                        <h4 class="font-bold text-lg mb-2 flex items-center gap-2"><span id="rec-icon">💡</span><span id="rec-title">Rekomendasi</span></h4>
+                        <p id="rec-text" class="text-sm leading-relaxed"></p>
+                        <div id="rec-actions" class="mt-4 flex flex-wrap gap-2"></div>
+                    </div>
+                    <div class="mt-8">
+                        <h4 class="font-serif text-xl font-bold text-luxury-purple mb-4">📖 Pembahasan Jawaban</h4>
+                        <div id="discussions" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O. Refleksi -->
+    <section id="refleksi" class="py-16 bg-luxury-pinkDark/30">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="font-serif text-3xl font-bold text-luxury-purple mb-8 text-center">Refleksi <span class="gold-gradient-text">Pembelajaran</span></h2>
+            <div class="glass-card p-8 rounded-xl">
+                <p class="mb-6 text-luxury-purple/80">Centanglah pernyataan berikut jika Anda sudah memahaminya:</p>
+                <div class="space-y-4">
+                    <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" class="mt-1 w-5 h-5 accent-luxury-gold reflection-check"><span>Saya menghafal 25 kosakata identitas pribadi.</span></label>
+                    <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" class="mt-1 w-5 h-5 accent-luxury-gold reflection-check"><span>Saya mengenal 12 nama bulan dalam bahasa Arab.</span></label>
+                    <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" class="mt-1 w-5 h-5 accent-luxury-gold reflection-check"><span>Saya mampu menulis angka Arab Timur (٠-٩).</span></label>
+                    <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" class="mt-1 w-5 h-5 accent-luxury-gold reflection-check"><span>Saya memahami kaidah idhafah dan perbedaannya dengan na'at-man'ut.</span></label>
+                    <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" class="mt-1 w-5 h-5 accent-luxury-gold reflection-check"><span>Saya mampu menggunakan fi'il وُلِدَ sesuai dhamir.</span></label>
+                    <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" class="mt-1 w-5 h-5 accent-luxury-gold reflection-check"><span>Saya mampu mengisi formulir biodata dalam bahasa Arab.</span></label>
+                </div>
+
+                <div class="mt-8">
+                    <h4 class="font-bold text-luxury-purple mb-3">📝 Catatan Refleksi Pribadi:</h4>
+                    <textarea id="reflection-note" class="w-full p-3 border border-luxury-purple/30 rounded-lg min-h-[100px] focus:outline-none focus:border-luxury-gold" placeholder="Tuliskan kesan, kesulitan, atau hal yang ingin Anda pelajari lebih lanjut..."></textarea>
+                    <button onclick="saveReflection()" class="mt-2 px-4 py-2 bg-luxury-purple text-white rounded text-sm hover:bg-luxury-purpleLight">💾 Simpan Catatan</button>
+                    <span id="reflection-saved" class="ml-2 text-sm text-green-600 hidden">✓ Tersimpan</span>
+                </div>
+
+                <div class="mt-8 p-4 bg-luxury-gold/10 rounded-lg border border-luxury-gold/30 text-center">
+                    <p class="font-serif text-lg font-bold text-luxury-purple">Progres Bab 7 Anda: <span id="reflection-progress" class="text-luxury-gold text-2xl">0%</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-luxury-purple text-white py-12 border-t border-luxury-gold/20">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <h4 class="font-serif text-2xl font-bold gold-gradient-text mb-2">الْبَيَانَاتُ الشَّخْصِيَّةُ</h4>
+                <p class="text-white/60 text-sm">Bab 7 - E-Modul Pembelajaran Bahasa Arab</p>
+            </div>
+            <div class="flex flex-col md:flex-row gap-3">
+                <a href="6.html" class="px-5 py-3 border border-white/30 text-white rounded-sm hover:bg-white/10 transition-all text-center flex items-center gap-2 text-sm"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>Bab Sebelumnya</a>
+                <a href="index.html" class="px-5 py-3 border border-luxury-gold text-luxury-gold rounded-sm hover:bg-luxury-gold hover:text-white transition-all text-center flex items-center gap-2 text-sm"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>Beranda</a>
+                <a href="8.html" class="px-6 py-3 bg-luxury-gold text-luxury-dark font-bold rounded-sm hover:bg-luxury-goldLight transition-all shadow-lg flex items-center gap-2 text-sm">Bab Selanjutnya<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></a>
+            </div>
+        </div>
+        <div class="text-center text-white/40 text-xs mt-12">© 2024 Rasyadah Salsabila. Hak Cipta Dilindungi.</div>
+    </footer>
+
+    <!-- Rubrik Modal -->
+    <div id="rubrik-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[70] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 relative">
+            <button onclick="document.getElementById('rubrik-modal').classList.add('hidden')" class="absolute top-4 right-4 text-luxury-purple hover:text-luxury-gold"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            <h3 class="font-serif text-2xl font-bold text-luxury-purple mb-4">Rubrik Penilaian Berbicara & Menulis</h3>
+            <p class="text-sm text-luxury-purple/70 mb-4 italic">⚠️ Rubrik ini digunakan sebagai panduan penilaian manual oleh guru.</p>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-luxury-purple text-white">
+                        <tr><th class="p-3 rounded-tl-lg">Kriteria</th><th class="p-3">4 (Sangat Baik)</th><th class="p-3">3 (Baik)</th><th class="p-3">2 (Cukup)</th><th class="p-3 rounded-tr-lg">1 (Kurang)</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr><td class="p-3 font-semibold">Kelengkapan Data</td><td class="p-3">Memuat 6+ informasi</td><td class="p-3">4-5 informasi</td><td class="p-3">2-3 informasi</td><td class="p-3">Kurang dari 2</td></tr>
+                        <tr><td class="p-3 font-semibold">Ketepatan Idhafah</td><td class="p-3">Semua idhafah benar</td><td class="p-3">1-2 kesalahan</td><td class="p-3">3-4 kesalahan</td><td class="p-3">Banyak kesalahan</td></tr>
+                        <tr><td class="p-3 font-semibold">Pelafalan</td><td class="p-3">Sangat jelas</td><td class="p-3">Jelas, 1-2 kesalahan</td><td class="p-3">Kurang jelas</td><td class="p-3">Sulit dipahami</td></tr>
+                        <tr><td class="p-3 font-semibold">Ejaan</td><td class="p-3">Tepat tanpa kesalahan</td><td class="p-3">Sedikit kesalahan</td><td class="p-3">Beberapa kesalahan</td><td class="p-3">Banyak kesalahan</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Notice -->
+    <div id="audio-notice" class="fixed bottom-4 right-4 bg-luxury-purple text-white px-4 py-2 rounded-lg shadow-lg hidden z-[80] text-sm max-w-xs">
+        <p class="flex items-center gap-2"><svg class="w-5 h-5 text-luxury-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>Audio menggunakan TTS browser. Install voice Arab untuk hasil terbaik.</span></p>
+    </div>
+
+    <script>
+    // ============ DATA KOSAKATA ============
+    const vocabData = {
+        dasar: [
+            {ar: 'اِسْمٌ', id: 'Nama', icon: '📛', read: 'ismun'},
+            {ar: 'لَقَبٌ', id: 'Nama panggilan', icon: '🏷️', read: 'laqabun'},
+            {ar: 'عُمْرٌ', id: 'Umur', icon: '🎂', read: "'umrun"},
+            {ar: 'جِنْسِيَّةٌ', id: 'Kewarganegaraan', icon: '🏳️', read: 'jinsiyyatun'},
+            {ar: 'دِيَانَةٌ', id: 'Agama', icon: '🕌', read: 'diyānatun'},
+            {ar: 'لُغَةٌ', id: 'Bahasa', icon: '🗣️', read: 'lugatun'},
+            {ar: 'تَارِيخٌ', id: 'Tanggal', icon: '📅', read: 'tārīkhun'},
+            {ar: 'مِيلَادٌ', id: 'Kelahiran', icon: '👶', read: 'mīlādun'},
+            {ar: 'رَقْمٌ', id: 'Nomor/Angka', icon: '🔢', read: 'raqmun'},
+        ],
+        keluarga: [
+            {ar: 'عُنْوَانٌ', id: 'Alamat', icon: '📍', read: "'unwānun"},
+            {ar: 'وَالِدٌ', id: 'Ayah', icon: '👨', read: 'wālidun'},
+            {ar: 'وَالِدَةٌ', id: 'Ibu', icon: '👩', read: 'wālidatun'},
+            {ar: 'أَخٌ', id: 'Saudara lk', icon: '👦', read: 'akhun'},
+            {ar: 'أُخْتٌ', id: 'Saudari pr', icon: '👧', read: 'ukhtun'},
+            {ar: 'اِبْنٌ', id: 'Anak laki-laki', icon: '👦', read: 'ibnun'},
+            {ar: 'بِنْتٌ', id: 'Anak perempuan', icon: '👧', read: 'bintun'},
+            {ar: 'زَوْجٌ', id: 'Suami', icon: '👨', read: 'zaujun'},
+            {ar: 'زَوْجَةٌ', id: 'Istri', icon: '👩', read: 'zaujātun'},
+        ],
+        pendidikan: [
+            {ar: 'مَدْرَسَةٌ', id: 'Sekolah', icon: '🏫', read: 'madrasatun'},
+            {ar: 'صَفٌّ', id: 'Kelas', icon: '📚', read: 'shaffun'},
+            {ar: 'مِهْنَةٌ', id: 'Profesi', icon: '💼', read: 'mihnatun'},
+            {ar: 'هَوَايَةٌ', id: 'Hobi', icon: '⚽', read: 'hiwāyatun'},
+            {ar: 'حَالَةٌ اجْتِمَاعِيَّةٌ', id: 'Status sosial', icon: '💍', read: 'ḥālatun ijtimāʿiyyatun'},
+            {ar: 'فَصْلٌ', id: 'Semester/Angkatan', icon: '📅', read: 'faṣlun'},
+            {ar: 'شَهَادَةٌ', id: 'Ijazah', icon: '🎓', read: 'shahādatun'},
+        ]
+    };
+
+    function renderVocab() {
+        Object.keys(vocabData).forEach(cat => {
+            const container = document.getElementById(`vocab-${cat}`);
+            if (!container) return;
+            vocabData[cat].forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'vocab-card';
+                card.innerHTML = `
+                    <div class="vocab-card-inner">
+                        <div class="vocab-card-front">
+                            <div class="text-3xl mb-1">${item.icon}</div>
+                            <div class="font-arabic text-xl text-arabic">${item.ar}</div>
+                            <div class="text-xs mt-1 opacity-80">${item.read}</div>
+                            <button onclick="event.stopPropagation(); speakArabic('${item.ar}')" class="absolute top-2 right-2 bg-white/20 p-1 rounded-full hover:bg-white/40">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                            </button>
+                        </div>
+                        <div class="vocab-card-back">
+                            <div class="text-2xl mb-1">${item.icon}</div>
+                            <div class="font-arabic text-lg text-arabic text-luxury-purple">${item.ar}</div>
+                            <div class="font-semibold text-luxury-gold text-sm mt-1">${item.id}</div>
+                        </div>
+                    </div>`;
+                card.onclick = () => card.classList.toggle('flipped');
+                container.appendChild(card);
+            });
+        });
+    }
+    renderVocab();
+
+    // ============ ANGKA & BULAN ============
+    const numbers = [
+        {ar: '٠', la: '0', id: 'Nol'}, {ar: '١', la: '1', id: 'Satu'},
+        {ar: '٢', la: '2', id: 'Dua'}, {ar: '٣', la: '3', id: 'Tiga'},
+        {ar: '٤', la: '4', id: 'Empat'}, {ar: '٥', la: '5', id: 'Lima'},
+        {ar: '٦', la: '6', id: 'Enam'}, {ar: '٧', la: '7', id: 'Tujuh'},
+        {ar: '٨', la: '8', id: 'Delapan'}, {ar: '٩', la: '9', id: 'Sembilan'},
+        {ar: '١٠', la: '10', id: 'Sepuluh'}, {ar: '١١', la: '11', id: 'Sebelas'},
+        {ar: '١٢', la: '12', id: 'Dua belas'}, {ar: '١٣', la: '13', id: 'Tiga belas'},
+        {ar: '١٤', la: '14', id: 'Empat belas'}, {ar: '١٥', la: '15', id: 'Lima belas'},
+        {ar: '٢٠', la: '20', id: 'Dua puluh'}, {ar: '٣٠', la: '30', id: 'Tiga puluh'},
+    ];
+    function renderNumbers() {
+        const grid = document.getElementById('number-grid');
+        numbers.forEach(n => {
+            const btn = document.createElement('button');
+            btn.className = 'number-btn p-3 bg-luxury-pink rounded-lg hover:bg-luxury-gold hover:text-white transition-all';
+            btn.innerHTML = `<div class="font-arabic text-2xl text-arabic text-luxury-purple">${n.ar}</div><div class="text-xs text-luxury-purple/70">${n.la} - ${n.id}</div>`;
+            btn.onclick = () => speakArabic(n.id);
+            grid.appendChild(btn);
+        });
+    }
+    renderNumbers();
+
+    const months = [
+        {ar: 'يَنَايِر', id: 'Januari', num: 1},
+        {ar: 'فِبْرَايِر', id: 'Februari', num: 2},
+        {ar: 'مَارِس', id: 'Maret', num: 3},
+        {ar: 'أَبْرِيل', id: 'April', num: 4},
+        {ar: 'مَايُو', id: 'Mei', num: 5},
+        {ar: 'يُونِيُو', id: 'Juni', num: 6},
+        {ar: 'يُولِيُو', id: 'Juli', num: 7},
+        {ar: 'أَغُسْطُس', id: 'Agustus', num: 8},
+        {ar: 'سِبْتَمْبَر', id: 'September', num: 9},
+        {ar: 'أُكْتُوْبَر', id: 'Oktober', num: 10},
+        {ar: 'نُوَفَمْبَر', id: 'November', num: 11},
+        {ar: 'دِيسَمْبَر', id: 'Desember', num: 12}
+    ];
+    function renderMonths() {
+        const grid = document.getElementById('month-grid');
+        months.forEach(m => {
+            const card = document.createElement('div');
+            card.className = 'month-card p-4 bg-gradient-to-br from-luxury-purple to-luxury-purpleLight rounded-lg text-white text-center cursor-pointer';
+            card.innerHTML = `
+                <div class="text-xs opacity-80 mb-1">Bulan ke-${m.num}</div>
+                <div class="font-arabic text-2xl text-arabic text-luxury-gold mb-1">${m.ar}</div>
+                <div class="text-sm">${m.id}</div>
+            `;
+            card.onclick = () => speakArabic(m.ar);
+            grid.appendChild(card);
+        });
+    }
+    renderMonths();
+
+    // ============ UNGKAPAN ============
+    const ungkapan = [
+        {ar: 'اِسْمِي ...', id: 'Namaku ...', icon: '📛'},
+        {ar: 'لَقَبِي ...', id: 'Nama panggilanku ...', icon: '🏷️'},
+        {ar: 'عُمْرِي ... عَامًا', id: 'Umurku ... tahun', icon: '🎂'},
+        {ar: 'أَسْكُنُ فِي ...', id: 'Saya tinggal di ...', icon: '🏠'},
+        {ar: 'أَنَا مِنْ ...', id: 'Saya dari ...', icon: '📍'},
+        {ar: 'تَارِيخُ مِيلَادِي ...', id: 'Tanggal lahirku ...', icon: '📅'},
+        {ar: 'رَقْمُ هَاتِفِي ...', id: 'Nomor teleponku ...', icon: '📞'},
+        {ar: 'وَالِدِي ...', id: 'Ayahku ...', icon: '👨'},
+        {ar: 'وَالِدَتِي ...', id: 'Ibuku ...', icon: '👩'},
+        {ar: 'هِوَايَتِي ...', id: 'Hobiku ...', icon: '⚽'}
+    ];
+    function renderUngkapan() {
+        const grid = document.getElementById('ungkapan-grid');
+        ungkapan.forEach(u => {
+            const card = document.createElement('div');
+            card.className = 'glass-card p-4 rounded-lg hover-lift flex items-center gap-3';
+            card.innerHTML = `
+                <div class="text-3xl">${u.icon}</div>
+                <div class="flex-1">
+                    <p class="font-arabic text-xl text-luxury-purple text-arabic">${u.ar}</p>
+                    <p class="text-xs text-luxury-purple/70">${u.id}</p>
+                </div>
+                <button onclick="speakArabic('${u.ar}')" class="text-luxury-gold hover:text-luxury-purple p-2">🔊</button>
+            `;
+            grid.appendChild(card);
+        });
+    }
+    renderUngkapan();
+
+    // ============ TTS ============
+    let arabicVoice = null;
+    function loadVoices() {
+        const voices = window.speechSynthesis.getVoices();
+        arabicVoice = voices.find(v => v.lang.includes('ar'));
+        if (!arabicVoice && 'speechSynthesis' in window) {
+            document.getElementById('audio-notice').classList.remove('hidden');
+            setTimeout(() => document.getElementById('audio-notice').classList.add('hidden'), 5000);
+        }
+    }
+    if ('speechSynthesis' in window) { window.speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
+    function speakArabic(text) {
+        if (!('speechSynthesis' in window)) { alert("Browser tidak mendukung TTS."); return; }
+        if (!text || text.trim() === '') return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ar-SA'; u.rate = 0.85;
+        if (arabicVoice) u.voice = arabicVoice;
+        window.speechSynthesis.speak(u);
+    }
+
+    // ============ PROGRESS BAR ============
+    window.addEventListener('scroll', () => {
+        const s = document.body.scrollTop || document.documentElement.scrollTop;
+        const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const p = (s / h) * 100;
+        document.getElementById("progress-bar").style.width = p + "%";
+        document.getElementById("progress-text").innerText = Math.round(p) + "%";
+    });
+
+    // ============ 4 KETERAMPILAN ============
+    function checkIstima() {
+        const a1 = document.getElementById('istima-1').value.trim();
+        const a2 = document.getElementById('istima-2').value.trim();
+        const fb = document.getElementById('istima-feedback');
+        fb.classList.remove('hidden', 'text-green-600', 'text-red-600');
+        let correct = 0;
+        if (normalize(a1) === normalize('خَمْسَة يُونِيُو 2009') || a1.toLowerCase().includes('5 juni') || a1.toLowerCase().includes('yunyu')) correct++;
+        if (normalize(a2) === normalize('مُهَنْدِس') || a2.toLowerCase().includes('insinyur') || a2.toLowerCase().includes('muhandis')) correct++;
+        if (correct === 2) { fb.innerText = '✓ Sempurna!'; fb.classList.add('text-green-600'); }
+        else { fb.innerText = `Skor: ${correct}/2. Jawaban: 5 Juni 2009 & Insinyur (مُهَنْدِس)`; fb.classList.add('text-red-600'); }
+    }
+    function saveKitabah() {
+        const text = document.getElementById('kitabah-area').value;
+        if (text.trim()) {
+            localStorage.setItem('bab7_kitabah', text);
+            document.getElementById('kitabah-saved').classList.remove('hidden');
+            setTimeout(() => document.getElementById('kitabah-saved').classList.add('hidden'), 3000);
+        }
+    }
+    function copyKitabah() {
+        const ta = document.getElementById('kitabah-area');
+        ta.select();
+        document.execCommand('copy');
+        alert('✓ Teks disalin ke clipboard');
+    }
+
+    // ============ KARTU IDENTITAS ============
+    function updateIdCard() {
+        document.getElementById('id-name').innerText = document.getElementById('in-name').value || 'Nama Lengkap';
+        document.getElementById('id-class').innerText = document.getElementById('in-class').value || 'Kelas / Sekolah';
+        document.getElementById('id-arab-name').innerText = document.getElementById('in-name').value || '—';
+        document.getElementById('id-birth').innerText = document.getElementById('in-birth').value || '—';
+        document.getElementById('id-address').innerText = document.getElementById('in-address').value || '—';
+        document.getElementById('id-phone').innerText = document.getElementById('in-phone').value || '—';
+        document.getElementById('id-father').innerText = document.getElementById('in-father').value || '—';
+        document.getElementById('id-hobby').innerText = document.getElementById('in-hobby').value || '—';
+    }
+    function saveIdCard() {
+        const data = {};
+        ['name','class','birth','address','phone','father','hobby'].forEach(f => data[f] = document.getElementById(`in-${f}`).value);
+        localStorage.setItem('bab7_idcard', JSON.stringify(data));
+        alert('✓ Kartu identitas tersimpan di perangkat Anda.');
+    }
+    function clearIdCard() {
+        if (confirm('Hapus data kartu identitas?')) {
+            localStorage.removeItem('bab7_idcard');
+            ['name','class','birth','address','phone','father','hobby'].forEach(f => document.getElementById(`in-${f}`).value = '');
+            updateIdCard();
+        }
+    }
+    function printIdCard() { window.print(); }
+    function loadIdCard() {
+        const data = JSON.parse(localStorage.getItem('bab7_idcard') || 'null');
+        if (data) {
+            ['name','class','birth','address','phone','father','hobby'].forEach(f => { if (data[f]) document.getElementById(`in-${f}`).value = data[f]; });
+            updateIdCard();
+        }
+    }
+    loadIdCard();
+
+    // ============ FORMULIR BIODATA ============
+    function checkForm() {
+        const fields = ['f-name','f-birthplace','f-address','f-father','f-fjob','f-hobby'];
+        let filled = 0;
+        fields.forEach(id => {
+            const el = document.getElementById(id);
+            if (el.value.trim()) { filled++; el.classList.add('valid'); el.classList.remove('invalid'); }
+            else { el.classList.remove('valid'); }
+        });
+        // Optional fields
+        ['f-nickname','f-day','f-month','f-phone','f-class'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el.value.trim()) filled++;
+        });
+        document.getElementById('form-progress').innerText = filled;
+    }
+    function validateForm() {
+        const required = {
+            'f-name': 'Nama',
+            'f-birthplace': 'Tempat Lahir',
+            'f-address': 'Alamat',
+            'f-father': 'Nama Ayah',
+            'f-fjob': 'Pekerjaan Ayah',
+            'f-hobby': 'Hobi'
+        };
+        const missing = [];
+        Object.keys(required).forEach(id => {
+            const el = document.getElementById(id);
+            if (!el.value.trim()) { missing.push(required[id]); el.classList.add('invalid'); }
+            else el.classList.remove('invalid');
+        });
+        const fb = document.getElementById('form-feedback');
+        fb.classList.remove('hidden', 'text-green-600', 'text-red-600');
+        if (missing.length === 0) {
+            fb.innerText = '✓ Formulir lengkap! Semua data wajib telah diisi.';
+            fb.classList.add('text-green-600');
+            showFormResult();
+        } else {
+            fb.innerText = `⚠️ Data belum lengkap. Field wajib yang kosong: ${missing.join(', ')}`;
+            fb.classList.add('text-red-600');
+        }
+    }
+    function showFormResult() {
+        const name = document.getElementById('f-name').value;
+        const nickname = document.getElementById('f-nickname').value;
+        const bp = document.getElementById('f-birthplace').value;
+        const day = document.getElementById('f-day').value;
+        const month = document.getElementById('f-month').value;
+        const addr = document.getElementById('f-address').value;
+        const phone = document.getElementById('f-phone').value;
+        const father = document.getElementById('f-father').value;
+        const fjob = document.getElementById('f-fjob').value;
+        const hobby = document.getElementById('f-hobby').value;
+        const cls = document.getElementById('f-class').value;
+        
+        let text = `اِسْمِي ${name}`;
+        if (nickname) text += ` وَلَقَبِي ${nickname}`;
+        text += `.`;
+        if (bp || day || month) {
+            text += ` وُلِدْتُ فِي ${bp}`;
+            if (day && month) text += ` فِي ${toArabicNum(day)} ${month}`;
+            text += `.`;
+        }
+        if (addr) text += ` أَسْكُنُ فِي ${addr}.`;
+        if (phone) text += ` رَقْمُ هَاتِفِي ${phone}.`;
+        if (father) text += ` وَالِدِي ${father}`;
+        if (fjob) text += ` وَهُوَ ${fjob}`;
+        text += `.`;
+        if (hobby) text += ` هِوَايَتِي ${hobby}.`;
+        if (cls) text += ` أَنَا طَالِبٌ فِي ${cls}.`;
+        
+        document.getElementById('form-result').classList.remove('hidden');
+        document.getElementById('form-text').innerText = text;
+    }
+    function toArabicNum(n) {
+        const map = {'0':'٠','1':'١','2':'٢','3':'٣','4':'٤','5':'٥','6':'٦','7':'٧','8':'٨','9':'٩'};
+        return String(n).split('').map(c => map[c] || c).join('');
+    }
+    function copyForm() {
+        const text = document.getElementById('form-text').innerText;
+        if (!text) { alert('Isi formulir terlebih dahulu.'); return; }
+        navigator.clipboard.writeText(text).then(() => alert('✓ Data formulir disalin'));
+    }
+    function clearForm() {
+        if (confirm('Kosongkan semua isian formulir?')) {
+            ['f-name','f-nickname','f-birthplace','f-day','f-month','f-address','f-phone','f-father','f-fjob','f-hobby','f-class'].forEach(id => document.getElementById(id).value = '');
+            document.getElementById('form-result').classList.add('hidden');
+            document.getElementById('form-feedback').classList.add('hidden');
+            document.getElementById('form-progress').innerText = '0';
+        }
+    }
+    function printForm() { window.print(); }
+
+    // ============ LATIHAN MCQ ============
+    function checkLatihanMCQ() {
+        const items = document.querySelectorAll('#latihan-mcq .mcq-item');
+        let score = 0;
+        items.forEach(item => {
+            const correct = item.dataset.correct;
+            const selected = item.querySelector('input[type="radio"]:checked');
+            const fb = item.querySelector('.feedback');
+            fb.classList.remove('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+            if (!selected) { fb.innerText = 'Silakan pilih jawaban.'; fb.classList.add('bg-yellow-100', 'text-yellow-800'); return; }
+            if (selected.value === correct) { score++; fb.innerText = '✓ Benar!'; fb.classList.add('bg-green-100', 'text-green-800'); }
+            else { fb.innerText = '✗ Salah.'; fb.classList.add('bg-red-100', 'text-red-800'); }
+        });
+        const sd = document.getElementById('latihan-mcq-score');
+        sd.classList.remove('hidden');
+        sd.innerText = `Skor: ${score}/${items.length}`;
+    }
+
+    // ============ LATIHAN MATCH ============
+    let selA = null, selB = null, matchLatihanCount = 0;
+    function selectMatchLatihan(btn, type) {
+        if (btn.classList.contains('matched')) return;
+        if (type === 'ar') {
+            document.querySelectorAll('#match-month-ar .match-btn').forEach(b => b.classList.remove('ring-4', 'ring-luxury-gold'));
+            btn.classList.add('ring-4', 'ring-luxury-gold'); selA = btn;
+        } else {
+            document.querySelectorAll('#match-month-num .match-btn').forEach(b => b.classList.remove('ring-4', 'ring-luxury-gold'));
+            btn.classList.add('ring-4', 'ring-luxury-gold'); selB = btn;
+        }
+        if (selA && selB) {
+            if (selA.dataset.id === selB.dataset.id) {
+                selA.classList.add('matched', 'bg-luxury-gold'); selB.classList.add('matched', 'bg-luxury-gold', 'text-white');
+                selA.classList.remove('ring-4', 'ring-luxury-gold'); selB.classList.remove('ring-4', 'ring-luxury-gold');
+                matchLatihanCount++;
+                const sd = document.getElementById('match-latihan-score');
+                sd.classList.remove('hidden');
+                sd.innerText = `Pasangan: ${matchLatihanCount}/3`;
+                if (matchLatihanCount === 3) sd.innerText = '🎉 Sempurna!';
+            } else {
+                setTimeout(() => { selA.classList.remove('ring-4', 'ring-luxury-gold'); selB.classList.remove('ring-4', 'ring-luxury-gold'); }, 600);
+            }
+            selA = null; selB = null;
+        }
+    }
+
+    // ============ IDENTITY DETECTIVE ============
+    const detectives = [
+        {clue: 'وُلِدَ فِي عِشْرِينَ يَنَايِر. هِوَايَتُهُ كُرَةُ الْقَدَم. وَالِدُهُ طَبِيب.', answer: 'أَحْمَد', options: ['أَحْمَد', 'فَاطِمَة', 'مَرْيَم', 'سَارَة']},
+        {clue: 'وُلِدَتْ فِي خَمْسَةِ مَارِس. هِوَايَتُهَا الرَّسْمُ. وَالدُهَا مُدَرِّسَةٌ.', answer: 'مَرْيَم', options: ['خَالِد', 'مَرْيَم', 'يُوسُف', 'عُمَر']},
+        {clue: 'اِسْمُهُ يُوسُف. تَارِيخُ مِيلَادِهِ فِي أُكْتُوْبَر. أَسْكُنُ فِي جَاكَرْتَا.', answer: 'يُوسُف', options: ['يُوسُف', 'زَيْنَب', 'أَحْمَد', 'فَاطِمَة']}
+    ];
+    let detScore = 0, detTotal = 0, detIdx = 0;
+    function loadDetective() {
+        const q = detectives[detIdx];
+        document.getElementById('detective-clue').innerText = q.clue;
+        const container = document.getElementById('detective-options');
+        container.innerHTML = '';
+        const shuffled = [...q.options].sort(() => 0.5 - Math.random());
+        shuffled.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'p-3 bg-luxury-pink text-luxury-purple rounded hover:bg-luxury-gold/30 transition-colors font-arabic text-arabic';
+            btn.innerText = opt;
+            btn.onclick = () => checkDetective(opt, btn, q.answer);
+            container.appendChild(btn);
+        });
+        document.getElementById('detective-feedback').classList.add('hidden');
+    }
+    function checkDetective(sel, btn, correct) {
+        detTotal++;
+        const fb = document.getElementById('detective-feedback');
+        fb.classList.remove('hidden', 'text-green-600', 'text-red-600');
+        if (sel === correct) { detScore++; fb.innerText = '✓ Benar!'; fb.classList.add('text-green-600'); btn.classList.add('bg-luxury-gold', 'text-white'); }
+        else { fb.innerText = `✗ Salah. Jawaban: ${correct}`; fb.classList.add('text-red-600'); btn.classList.add('bg-red-400', 'text-white'); }
+        document.getElementById('detective-score').innerText = detScore;
+        document.getElementById('detective-total').innerText = detTotal;
+        document.querySelectorAll('#detective-options button').forEach(b => b.disabled = true);
+    }
+    function nextDetective() { detIdx = (detIdx + 1) % detectives.length; loadDetective(); }
+    loadDetective();
+
+    // ============ MONTH CHALLENGE ============
+    let monthScore = 0, monthTotal = 0, monthNum = 0;
+    function loadMonthChallenge() {
+        monthNum = Math.floor(Math.random() * 12) + 1;
+        document.getElementById('month-challenge-num').innerText = monthNum;
+        const container = document.getElementById('month-challenge-options');
+        container.innerHTML = '';
+        const correct = months[monthNum - 1];
+        const options = [correct];
+        while (options.length < 4) {
+            const r = months[Math.floor(Math.random() * 12)];
+            if (!options.includes(r)) options.push(r);
+        }
+        options.sort(() => 0.5 - Math.random());
+        options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'p-3 bg-luxury-pink text-luxury-purple rounded hover:bg-luxury-gold/30 transition-colors font-arabic text-arabic';
+            btn.innerText = opt.ar;
+            btn.onclick = () => checkMonthChallenge(opt.ar, btn, correct.ar);
+            container.appendChild(btn);
+        });
+        document.getElementById('month-challenge-feedback').classList.add('hidden');
+    }
+    function checkMonthChallenge(sel, btn, correct) {
+        monthTotal++;
+        const fb = document.getElementById('month-challenge-feedback');
+        fb.classList.remove('hidden', 'text-green-600', 'text-red-600');
+        if (sel === correct) { monthScore++; fb.innerText = '✓ Benar!'; fb.classList.add('text-green-600'); btn.classList.add('bg-luxury-gold', 'text-white'); }
+        else { fb.innerText = `✗ Salah. Jawaban: ${correct}`; fb.classList.add('text-red-600'); btn.classList.add('bg-red-400', 'text-white'); }
+        document.getElementById('month-score').innerText = monthScore;
+        document.getElementById('month-total').innerText = monthTotal;
+        document.querySelectorAll('#month-challenge-options button').forEach(b => b.disabled = true);
+    }
+    function nextMonthChallenge() { loadMonthChallenge(); }
+    loadMonthChallenge();
+
+    // ============ NUMBER MATCH ============
+    const numberPairs = [
+        {id:1, ar: '٣', la: '3'}, {id:2, ar: '٧', la: '7'},
+        {id:3, ar: '٥', la: '5'}, {id:4, ar: '٩', la: '9'},
+        {id:5, ar: '٢', la: '2'}, {id:6, ar: '٦', la: '6'}
+    ];
+    let numFlipped = [], numMatched = 0, numLock = false;
+    function initNumberMatch() {
+        const grid = document.getElementById('number-match-grid');
+        grid.innerHTML = '';
+        numMatched = 0; numFlipped = []; numLock = false;
+        document.getElementById('number-match-score').innerText = 'Pasangan: 0/6';
+        const cards = [];
+        numberPairs.forEach(p => {
+            cards.push({pairId:p.id, text:p.ar, isAr:true});
+            cards.push({pairId:p.id, text:p.la, isAr:false});
+        });
+        cards.sort(() => 0.5 - Math.random());
+        cards.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'memory-card';
+            card.dataset.pairId = item.pairId;
+            card.innerHTML = `<div class="memory-front">?</div><div class="memory-back ${item.isAr?'font-arabic text-arabic text-2xl':'text-2xl font-bold'} p-2 text-center">${item.text}</div>`;
+            card.addEventListener('click', flipNumCard);
+            grid.appendChild(card);
+        });
+    }
+    function flipNumCard() {
+        if (numLock || this.classList.contains('matched')) return;
+        if (this === numFlipped[0]) return;
+        this.classList.add('flip');
+        numFlipped.push(this);
+        if (numFlipped.length === 2) checkNumMatch();
+    }
+    function checkNumMatch() {
+        const match = numFlipped[0].dataset.pairId === numFlipped[1].dataset.pairId;
+        if (match) {
+            numFlipped[0].classList.add('matched'); numFlipped[1].classList.add('matched');
+            numFlipped = []; numMatched++;
+            document.getElementById('number-match-score').innerText = `Pasangan: ${numMatched}/6`;
+            if (numMatched === 6) setTimeout(() => alert('🎉 Sempurna!'), 300);
+        } else {
+            numLock = true;
+            setTimeout(() => {
+                numFlipped[0].classList.remove('flip'); numFlipped[1].classList.remove('flip');
+                numFlipped = []; numLock = false;
+            }, 900);
+        }
+    }
+    initNumberMatch();
+
+    // ============ IDENTITY CARD PUZZLE ============
+    let idDragged = null;
+    document.querySelectorAll('#id-pieces .puzzle-piece').forEach(piece => {
+        piece.addEventListener('dragstart', e => { idDragged = e.target; });
+    });
+    document.querySelectorAll('.puzzle-slot').forEach(slot => {
+        slot.addEventListener('dragover', e => { e.preventDefault(); slot.classList.add('bg-luxury-gold/20'); });
+        slot.addEventListener('dragleave', () => slot.classList.remove('bg-luxury-gold/20'));
+        slot.addEventListener('drop', e => {
+            e.preventDefault(); slot.classList.remove('bg-luxury-gold/20');
+            if (idDragged) {
+                const ph = slot.querySelector('.slot-placeholder');
+                if (ph) ph.remove();
+                slot.innerHTML = '';
+                slot.appendChild(idDragged);
+            }
+        });
+    });
+    function checkIdPuzzle() {
+        const slots = document.querySelectorAll('.puzzle-slot');
+        let correct = 0;
+        slots.forEach((slot, idx) => {
+            const piece = slot.querySelector('.puzzle-piece');
+            if (piece && parseInt(piece.dataset.order) === idx + 1) { correct++; slot.classList.add('border-green-500'); slot.classList.remove('border-red-500'); }
+            else { slot.classList.add('border-red-500'); slot.classList.remove('border-green-500'); }
+        });
+        const fb = document.getElementById('id-puzzle-feedback');
+        fb.classList.remove('hidden', 'text-green-600', 'text-red-600');
+        if (correct === 4) { fb.innerText = '🎉 Sempurna! Data identitas tersusun dengan benar!'; fb.classList.add('text-green-600'); }
+        else { fb.innerText = `Skor: ${correct}/4. Urutan: Nama → Tanggal Lahir → Alamat → Hobi`; fb.classList.add('text-red-600'); }
+    }
+    function resetIdPuzzle() {
+        const piecesContainer = document.getElementById('id-pieces');
+        document.querySelectorAll('.puzzle-slot').forEach((slot, idx) => {
+            const fields = ['name','birth','address','hobby'];
+            const labels = ['Nama','Tanggal Lahir','Alamat','Hobi'];
+            slot.innerHTML = `<span class="text-xs text-gray-400 italic slot-placeholder">${labels[idx]}</span>`;
+            slot.classList.remove('border-green-500', 'border-red-500');
+        });
+        document.querySelectorAll('#id-pieces .puzzle-piece').forEach(p => piecesContainer.appendChild(p));
+        document.getElementById('id-puzzle-feedback').classList.add('hidden');
+    }
+
+    // ============ IDHAFAH BUILDER ============
+    const idhafahData = [
+        {prompt: 'اسم + ي (Namaku)', correct: 'اسْمِي', options: ['اسْمِي', 'اسْمُكَ', 'اسْمُهُ', 'اسْمُنَا']},
+        {prompt: 'عمر + ي (Umurku)', correct: 'عُمْرِي', options: ['عُمْرُكَ', 'عُمْرِي', 'عُمْرُهُ', 'عُمْرُهَا']},
+        {prompt: 'والد + ي (Ayahku)', correct: 'وَالِدِي', options: ['وَالِدُكَ', 'وَالِدُهَا', 'وَالِدِي', 'وَالِدُهُ']},
+        {prompt: 'هواية + ي (Hobiku)', correct: 'هِوَايَتِي', options: ['هِوَايَتُكَ', 'هِوَايَتِي', 'هِوَايَتُهُ', 'هِوَايَتُهَا']},
+        {prompt: 'رقم + هاتف + ي (Nomor HP-ku)', correct: 'رَقْمُ هَاتِفِي', options: ['رَقْمُ هَاتِفِكَ', 'رَقْمُ هَاتِفِي', 'رَقْمُ هَاتِفِهِ', 'رَقْمُ هَاتِفِهَا']}
+    ];
+    let idhScore = 0, idhTotal = 0, idhIdx = 0;
+    function loadIdhafah() {
+        const q = idhafahData[idhIdx];
+        document.getElementById('idhafah-prompt').innerText = q.prompt;
+        const container = document.getElementById('idhafah-options');
+        container.innerHTML = '';
+        q.options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'p-3 bg-luxury-pink text-luxury-purple rounded hover:bg-luxury-gold/30 transition-colors font-arabic text-arabic text-lg';
+            btn.innerText = opt;
+            btn.onclick = () => checkIdhafah(opt, btn, q.correct);
+            container.appendChild(btn);
+        });
+        document.getElementById('idhafah-feedback').classList.add('hidden');
+    }
+    function checkIdhafah(sel, btn, correct) {
+        idhTotal++;
+        const fb = document.getElementById('idhafah-feedback');
+        fb.classList.remove('hidden', 'text-green-600', 'text-red-600');
+        if (normalize(sel) === normalize(correct)) { idhScore++; fb.innerText = '✓ Benar!'; fb.classList.add('text-green-600'); btn.classList.add('bg-luxury-gold', 'text-white'); }
+        else { fb.innerText = `✗ Salah. Jawaban: ${correct}`; fb.classList.add('text-red-600'); btn.classList.add('bg-red-400', 'text-white'); }
+        document.getElementById('idhafah-score').innerText = idhScore;
+        document.getElementById('idhafah-total').innerText = idhTotal;
+        document.querySelectorAll('#idhafah-options button').forEach(b => b.disabled = true);
+    }
+    function nextIdhafah() { idhIdx = (idhIdx + 1) % idhafahData.length; loadIdhafah(); }
+    loadIdhafah();
+
+    // ============ FORM CHALLENGE ============
+    const formData = [
+        {q: 'مَتَى وُلِدْتَ؟', correct: 'تَارِيخُ الْمِيلَاد', options: ['تَارِيخُ الْمِيلَاد', 'رَقْمُ الْهَاتِف', 'الْعُنْوَان', 'الْهِوَايَة']},
+        {q: 'أَيْنَ تَسْكُنُ؟', correct: 'الْعُنْوَان', options: ['الْعُمْر', 'الْعُنْوَان', 'الِاسْم', 'الْمِهْنَة']},
+        {q: 'مَا رَقْمُ هَاتِفِكَ؟', correct: 'رَقْمُ الْهَاتِف', options: ['الْهِوَايَة', 'الِاسْم', 'رَقْمُ الْهَاتِف', 'الْوَالِد']},
+        {q: 'مَا هِوَايَتُكَ؟', correct: 'الْهِوَايَة', options: ['الْهِوَايَة', 'الْعُمْر', 'الْعُنْوَان', 'الْمِيلَاد']},
+        {q: 'مَا اسْمُ وَالِدِكَ؟', correct: 'الْوَالِد', options: ['الْوَالِدَة', 'الْأُخ', 'الْوَالِد', 'الْجَدّ']}
+    ];
+    let formScore = 0, formTotal = 0, formIdx = 0;
+    function loadFormChallenge() {
+        const q = formData[formIdx];
+        document.getElementById('form-question').innerText = q.q;
+        const container = document.getElementById('form-options');
+        container.innerHTML = '';
+        q.options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'p-3 bg-luxury-pink text-luxury-purple rounded hover:bg-luxury-gold/30 transition-colors font-arabic text-arabic';
+            btn.innerText = opt;
+            btn.onclick = () => checkFormChallenge(opt, btn, q.correct);
+            container.appendChild(btn);
+        });
+        document.getElementById('form-challenge-feedback').classList.add('hidden');
+    }
+    function checkFormChallenge(sel, btn, correct) {
+        formTotal++;
+        const fb = document.getElementById('form-challenge-feedback');
+        fb.classList.remove('hidden', 'text-green-600', 'text-red-600');
+        if (sel === correct) { formScore++; fb.innerText = '✓ Benar!'; fb.classList.add('text-green-600'); btn.classList.add('bg-luxury-gold', 'text-white'); }
+        else { fb.innerText = `✗ Salah. Jawaban: ${correct}`; fb.classList.add('text-red-600'); btn.classList.add('bg-red-400', 'text-white'); }
+        document.getElementById('form-challenge-score').innerText = formScore;
+        document.getElementById('form-challenge-total').innerText = formTotal;
+        document.querySelectorAll('#form-options button').forEach(b => b.disabled = true);
+    }
+    function nextFormChallenge() { formIdx = (formIdx + 1) % formData.length; loadFormChallenge(); }
+    loadFormChallenge();
+
+    // ============ UJI FORMATIF ============
+    const examMCQs = [
+        {q:'Arti dari <span class="font-arabic text-arabic text-luxury-purple">تَارِيخُ مِيلَادِي</span> adalah...', opts:['Nomor teleponku','Tanggal lahirku','Alamatku','Hobiku'], correct:1},
+        {q:'Angka Arab Timur untuk "7" adalah...', opts:['٥','٩','٧','٣'], correct:2},
+        {q:'Bulan ke-10 dalam bahasa Arab adalah...', opts:['سِبْتَمْبَر','نُوَفَمْبَر','أُكْتُوْبَر','دِيسَمْبَر'], correct:2},
+        {q:'"وُلِدْتُ" artinya...', opts:['Kamu lahir','Dia lahir','Saya lahir','Mereka lahir'], correct:2},
+        {q:'Idhafah dari "nama + ku" adalah...', opts:['اِسْمُكَ','اسْمِي','اسْمُهُ','اسْمُنَا'], correct:1},
+        {q:'Perbedaan idhafah dan na\'at-man\'ut adalah...', opts:['Idhafah menggunakan alif-lam pada kedua kata','Idhafah tidak menggunakan alif-lam pada mudhaf','Na\'at-man\'ut tidak menggunakan alif-lam','Tidak ada perbedaan'], correct:1},
+        {q:'"بِنْتُ" artinya...', opts:['Anak laki-laki','Anak perempuan','Ibu','Nenek'], correct:1},
+        {q:'Fi\'il وُلِدَ untuk "أَنْتِ" adalah...', opts:['وُلِدَ','وُلِدْتُ','وُلِدْتَ','وُلِدْتِ'], correct:3},
+        {q:'"رَقْمُ هَاتِفِي" artinya...', opts:['Nomor rumahku','Nomor teleponku','Nomor sekolahku','Nomor ayahku'], correct:1},
+        {q:'Bulan "يَنَايِر" dalam bahasa Indonesia adalah...', opts:['Februari','Januari','Maret','April'], correct:1}
+    ];
+    const examExplanations = {
+        mcq0: 'تَارِيخُ مِيلَادِي = tanggal lahirku (تاريخ + ميلاد + ي).',
+        mcq1: '٧ adalah angka Arab Timur untuk 7 (tujuh).',
+        mcq2: 'أُكْتُوْبَر = Oktober, bulan ke-10 dalam setahun.',
+        mcq3: 'وُلِدْتُ = saya lahir (fi\'il madhi majhūl dengan dhamir أنا).',
+        mcq4: 'اِسْمِي = namaku, merupakan idhafah dari اسم + ي.',
+        mcq5: 'Dalam idhafah, mudhaf (kata pertama) tidak menggunakan alif-lam dan tanwin.',
+        mcq6: 'بِنْتُ = anak perempuan (bentuk feminin dari اِبْنٌ).',
+        mcq7: 'وُلِدْتِ adalah bentuk fi\'il untuk أَنْتِ (kamu perempuan).',
+        mcq8: 'رَقْمُ هَاتِفِي = nomor teleponku (رقم + هاتف + ي).',
+        mcq9: 'يَنَايِر = Januari, bulan pertama dalam setahun.'
+    };
+
+    const mcqContainer = document.getElementById('exam-mcq');
+    examMCQs.forEach((q, i) => {
+        const div = document.createElement('div');
+        div.className = 'exam-question glass-card p-5 rounded-lg';
+        div.dataset.qid = `mcq${i}`;
+        div.dataset.correct = String.fromCharCode(97 + q.correct);
+        div.dataset.type = 'mcq';
+        div.innerHTML = `
+            <p class="font-semibold mb-3"><span class="text-luxury-gold font-bold">${i+1}.</span> ${q.q}</p>
+            <div class="space-y-2">
+                ${q.opts.map((opt, j) => `
+                    <label class="flex items-center gap-3 p-2 rounded border border-luxury-purple/20 cursor-pointer hover:bg-luxury-pink transition-colors">
+                        <input type="radio" name="mcq${i}" value="${String.fromCharCode(97+j)}" class="accent-luxury-gold exam-radio">
+                        <span class="${/[\u0600-\u06FF]/.test(opt)?'font-arabic text-arabic':''}">${opt}</span>
+                    </label>
+                `).join('')}
+            </div>
+            <div class="explanation hidden mt-3 p-3 bg-luxury-gold/10 rounded text-sm"></div>
+        `;
+        mcqContainer.appendChild(div);
+    });
+
+    const PASSING = 75;
+    let matchExamSel = null, matchExamPairs = 0;
+
+    function updateExamProgress() {
+        const mcq = document.querySelectorAll('#exam-mcq input[type="radio"]:checked').length;
+        const fill = Array.from(document.querySelectorAll('.exam-fill-input')).filter(i => i.value.trim()).length;
+        const matched = document.querySelectorAll('#exam-matching .exam-match-btn.matched').length / 2;
+        const total = mcq + fill + matched;
+        document.getElementById('exam-progress-text').innerText = `${total} / 20 soal`;
+        document.getElementById('exam-progress-bar').style.width = (total/20*100) + '%';
+    }
+    document.querySelectorAll('.exam-radio').forEach(r => r.addEventListener('change', updateExamProgress));
+    document.querySelectorAll('.exam-fill-input').forEach(i => i.addEventListener('input', updateExamProgress));
+
+    document.querySelectorAll('#exam-matching .exam-match-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            if (this.classList.contains('matched')) return;
+            const col = this.dataset.col;
+            if (!matchExamSel) {
+                if (col !== 'A') return;
+                matchExamSel = this; this.classList.add('selected');
+            } else {
+                if (col === 'A') { matchExamSel.classList.remove('selected'); matchExamSel = this; this.classList.add('selected'); }
+                else {
+                    if (matchExamSel.dataset.pair === this.dataset.pair) {
+                        matchExamSel.classList.remove('selected'); matchExamSel.classList.add('matched');
+                        this.classList.add('matched'); matchExamPairs++;
+                        updateExamProgress();
+                    } else {
+                        const t = matchExamSel;
+                        setTimeout(() => t.classList.remove('selected'), 600);
+                    }
+                    matchExamSel = null;
+                }
+            }
+        });
+    });
+
+    function normalize(s) { return (s || '').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/\s+/g, ' ').trim(); }
+
+    function submitExam() {
+        let score = 0;
+        const discussions = [];
+
+        // MCQ (10 × 5 = 50)
+        document.querySelectorAll('#exam-mcq .exam-question').forEach((q, i) => {
+            const correct = q.dataset.correct;
+            const selected = q.querySelector(`input[name="mcq${i}"]:checked`);
+            const fb = q.querySelector('.explanation');
+            fb.classList.remove('hidden');
+            const explanation = examExplanations[`mcq${i}`] || 'Periksa kembali materi.';
+            if (selected && selected.value === correct) {
+                score += 5;
+                q.classList.add('answered-correct');
+                fb.innerHTML = `<strong class="text-green-700">✓ Benar (5 poin)</strong><br>${explanation}`;
+                discussions.push(`<div class="discussion-card p-3 rounded text-sm"><strong class="text-green-700">✓ Soal ${i+1}:</strong> Benar. ${explanation}</div>`);
+            } else {
+                q.classList.add('answered-wrong');
+                const correctAns = q.querySelector(`input[value="${correct}"]`).parentElement.querySelector('span').innerText;
+                fb.innerHTML = `<strong class="text-red-700">✗ Salah (0 poin)</strong><br>Jawaban benar: <strong>${correctAns}</strong><br>${explanation}`;
+                discussions.push(`<div class="discussion-card p-3 rounded text-sm"><strong class="text-red-700">✗ Soal ${i+1}:</strong> ${explanation}</div>`);
+            }
+        });
+
+        // Match (5 × 5 = 25)
+        score += matchExamPairs * 5;
+
+        // Fill (5 × 5 = 25)
+        const fillExplanations = {
+            fill1: 'وُلِدْتُ = saya lahir (fi\'il madhi majhūl untuk dhamir أنا).',
+            fill2: 'تَارِيخُ مِيلَادِي = tanggal lahirku (idhafah: تاريخ + ميلاد + ي).',
+            fill3: 'رَقْمُ هَاتِفِي = nomor teleponku (idhafah: رقم + هاتف + ي).',
+            fill4: 'بِنْتُ = anak perempuan (bentuk feminin dari اِبْنٌ). Digunakan untuk nama perempuan: فاطمة بنت محمد.',
+            fill5: 'أُكْتُوْبَر = Oktober, bulan ke-10 dalam setahun.'
+        };
+        document.querySelectorAll('#exam-fill .exam-question').forEach((q, i) => {
+            const correct = q.dataset.correct;
+            const input = q.querySelector('.exam-fill-input');
+            const user = input.value.trim();
+            const fb = q.querySelector('.explanation');
+            fb.classList.remove('hidden');
+            const exp = fillExplanations[`fill${i+1}`] || '';
+            if (normalize(user) === normalize(correct)) {
+                score += 5;
+                q.classList.add('answered-correct');
+                input.classList.add('border-green-500');
+                fb.innerHTML = `<strong class="text-green-700">✓ Benar (5 poin)</strong><br>${exp}`;
+                discussions.push(`<div class="discussion-card p-3 rounded text-sm"><strong class="text-green-700">✓ Soal ${i+11}:</strong> Benar. ${exp}</div>`);
+            } else {
+                q.classList.add('answered-wrong');
+                input.classList.add('border-red-500');
+                fb.innerHTML = `<strong class="text-red-700">✗ Salah (0 poin)</strong><br>Jawaban Anda: <em>${user||'(kosong)'}</em><br>Jawaban benar: <strong class="font-arabic text-arabic">${correct}</strong><br>${exp}`;
+                discussions.push(`<div class="discussion-card p-3 rounded text-sm"><strong class="text-red-700">✗ Soal ${i+11}:</strong> Jawaban benar: <span class="font-arabic text-arabic">${correct}</span>. ${exp}</div>`);
+            }
+            input.disabled = true;
+        });
+
+        document.querySelectorAll('.exam-radio').forEach(r => r.disabled = true);
+        document.querySelectorAll('#exam-matching .exam-match-btn').forEach(b => b.style.pointerEvents = 'none');
+
+        const percent = Math.round(score);
+        const passed = percent >= PASSING;
+        document.getElementById('final-score').innerText = percent;
+        const sc = document.getElementById('score-circle');
+        sc.classList.remove('pass', 'fail'); sc.classList.add(passed ? 'pass' : 'fail');
+        document.getElementById('result-status').innerText = passed ? '🎉 TUNTAS!' : '⚠️ BELUM TUNTAS';
+        document.getElementById('result-status').className = `text-lg font-bold ${passed ? 'text-green-600' : 'text-red-600'}`;
+        document.getElementById('result-detail').innerText = `Skor Anda: ${percent}/100. Batas ketuntasan: ${PASSING}.`;
+
+        const rec = document.getElementById('recommendation');
+        const recActions = document.getElementById('rec-actions');
+        rec.classList.remove('hidden');
+        rec.classList.remove('bg-green-50', 'bg-yellow-50', 'bg-red-50', 'border-green-300', 'border-yellow-300', 'border-red-300');
+        rec.classList.add('border-2');
+        if (percent >= 90) {
+            rec.classList.add('bg-green-50', 'border-green-300');
+            document.getElementById('rec-icon').innerText = '🏆';
+            document.getElementById('rec-title').innerText = 'Luar Biasa!';
+            document.getElementById('rec-text').innerText = 'Pemahaman sangat baik. Anda siap melanjutkan ke Bab 8.';
+            recActions.innerHTML = `<a href="#refleksi" class="px-4 py-2 bg-luxury-purple text-white rounded text-sm">Lanjut Refleksi</a><a href="8.html" class="px-4 py-2 bg-luxury-gold text-white rounded text-sm">Lanjut Bab 8</a>`;
+        } else if (passed) {
+            rec.classList.add('bg-green-50', 'border-green-300');
+            document.getElementById('rec-icon').innerText = '✅';
+            document.getElementById('rec-title').innerText = 'Tuntas!';
+            document.getElementById('rec-text').innerText = 'Anda mencapai batas ketuntasan. Disarankan mengulang bagian yang kurang untuk penguatan.';
+            recActions.innerHTML = `<a href="#refleksi" class="px-4 py-2 bg-luxury-purple text-white rounded text-sm">Lanjut Refleksi</a><button onclick="resetExam()" class="px-4 py-2 border border-luxury-gold text-luxury-gold rounded text-sm">Ulangi</button>`;
+        } else if (percent >= 50) {
+            rec.classList.add('bg-yellow-50', 'border-yellow-300');
+            document.getElementById('rec-icon').innerText = '📚';
+            document.getElementById('rec-title').innerText = 'Perlu Belajar Ulang';
+            document.getElementById('rec-text').innerText = `Skor di bawah ${PASSING}. Pelajari kembali kaidah idhafah, nama bulan, dan fi'il وُلِدَ.`;
+            recActions.innerHTML = `<a href="#qawaid" class="px-4 py-2 bg-luxury-gold text-white rounded text-sm">📖 Pelajari Qawaid</a><button onclick="resetExam()" class="px-4 py-2 border border-luxury-purple text-luxury-purple rounded text-sm">🔄 Ulangi</button>`;
+        } else {
+            rec.classList.add('bg-red-50', 'border-red-300');
+            document.getElementById('rec-icon').innerText = '⚠️';
+            document.getElementById('rec-title').innerText = 'Perlu Usaha Lebih';
+            document.getElementById('rec-text').innerText = 'Pemahaman masih rendah. Pelajari seluruh materi Bab 7 dari awal, terutama kosakata identitas, idhafah, dan nama bulan.';
+            recActions.innerHTML = `<a href="#cover" class="px-4 py-2 bg-luxury-purple text-white rounded text-sm">🔙 Kembali ke Awal</a><button onclick="resetExam()" class="px-4 py-2 border border-luxury-gold text-luxury-gold rounded text-sm">🔄 Ulangi</button>`;
+        }
+
+        document.getElementById('discussions').innerHTML = discussions.join('');
+        document.getElementById('exam-result').classList.remove('hidden');
+        document.getElementById('submit-exam-btn').classList.add('hidden');
+        document.getElementById('reset-exam-btn').classList.remove('hidden');
+        document.getElementById('exam-result').scrollIntoView({behavior:'smooth'});
+        updateReflectionProgress();
+    }
+
+    function resetExam() {
+        document.querySelectorAll('.exam-radio').forEach(r => { r.checked = false; r.disabled = false; });
+        document.querySelectorAll('#exam-mcq .exam-question').forEach(q => { q.classList.remove('answered-correct','answered-wrong'); q.querySelector('.explanation').classList.add('hidden'); });
+        document.querySelectorAll('#exam-matching .exam-match-btn').forEach(b => { b.classList.remove('selected','matched'); b.style.pointerEvents = 'auto'; });
+        matchExamSel = null; matchExamPairs = 0;
+        document.getElementById('match-exam-feedback').classList.add('hidden');
+        document.querySelectorAll('.exam-fill-input').forEach(i => { i.value = ''; i.disabled = false; i.classList.remove('border-green-500','border-red-500'); });
+        document.querySelectorAll('#exam-fill .exam-question').forEach(q => { q.classList.remove('answered-correct','answered-wrong'); q.querySelector('.explanation').classList.add('hidden'); });
+        document.getElementById('exam-result').classList.add('hidden');
+        document.getElementById('submit-exam-btn').classList.remove('hidden');
+        document.getElementById('reset-exam-btn').classList.add('hidden');
+        updateExamProgress();
+        document.getElementById('uji-formatif').scrollIntoView({behavior:'smooth'});
+    }
+
+    // ============ REFLEKSI ============
+    function saveReflection() {
+        const note = document.getElementById('reflection-note').value;
+        localStorage.setItem('bab7_reflection', note);
+        document.getElementById('reflection-saved').classList.remove('hidden');
+        setTimeout(() => document.getElementById('reflection-saved').classList.add('hidden'), 3000);
+        updateReflectionProgress();
+    }
+    function loadReflection() {
+        const note = localStorage.getItem('bab7_reflection');
+        if (note) document.getElementById('reflection-note').value = note;
+    }
+    loadReflection();
+
+    function updateReflectionProgress() {
+        let p = 0;
+        const checks = document.querySelectorAll('.reflection-check:checked').length;
+        p += (checks / 6) * 60;
+        const note = document.getElementById('reflection-note').value.trim();
+        if (note) p += 20;
+        const result = document.getElementById('exam-result');
+        if (!result.classList.contains('hidden')) p += 20;
+        if (p > 100) p = 100;
+        document.getElementById('reflection-progress').innerText = Math.round(p) + "%";
+    }
+    document.querySelectorAll('.reflection-check').forEach(c => c.addEventListener('change', updateReflectionProgress));
+    document.getElementById('reflection-note').addEventListener('input', updateReflectionProgress);
+    updateExamProgress();
+    </script>
+</body>
+</html>

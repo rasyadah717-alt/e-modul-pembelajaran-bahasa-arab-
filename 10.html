@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAS | اخْتِبَارُ نِهَايَةِ الْفَصْلِ الدِّرَاسِيِّ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxury: {
+                            pink: '#fdf2f8', pinkDark: '#fce7f3',
+                            purple: '#4c1d95', purpleLight: '#6d28d9',
+                            gold: '#d4af37', goldLight: '#f3e5ab',
+                            white: '#ffffff', dark: '#1a1a1a'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gold-gradient-text { background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #d4af37 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .glass-card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(212, 175, 55, 0.2); }
+        .text-arabic { font-family: 'Amiri', serif; direction: rtl; line-height: 2; }
+        .hover-lift { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .hover-lift:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(76, 29, 149, 0.15); }
+        
+        /* Exam specific */
+        .question-nav-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 0.375rem; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all 0.2s; border: 1px solid rgba(76, 29, 149, 0.2); background: white; color: #4c1d95; }
+        .question-nav-btn:hover { background: #fce7f3; }
+        .question-nav-btn.current { background: #4c1d95; color: white; border-color: #4c1d95; }
+        .question-nav-btn.answered { background: #d4af37; color: white; border-color: #d4af37; }
+        .question-nav-btn.flagged { background: #fbbf24; color: white; border-color: #f59e0b; }
+        .question-nav-btn.answered.flagged { background: linear-gradient(135deg, #d4af37 50%, #fbbf24 50%); }
+        
+        .timer-warning { animation: pulse-red 1s infinite; }
+        @keyframes pulse-red { 0%, 100% { background-color: #ef4444; } 50% { background-color: #dc2626; } }
+        
+        .recording-active { animation: pulse-record 1.5s infinite; }
+        @keyframes pulse-record { 0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 50% { box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); } }
+        
+        /* Certificate */
+        .certificate {
+            background: linear-gradient(135deg, #fdf2f8 0%, #ffffff 50%, #fdf2f8 100%);
+            border: 3px double #d4af37;
+            position: relative;
+            padding: 3rem;
+        }
+        .certificate::before {
+            content: '';
+            position: absolute;
+            inset: 15px;
+            border: 2px solid #d4af37;
+            pointer-events: none;
+        }
+        .certificate::after {
+            content: '';
+            position: absolute;
+            inset: 25px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            pointer-events: none;
+        }
+        .certificate-seal {
+            width: 100px; height: 100px;
+            background: radial-gradient(circle, #d4af37 0%, #4c1d95 100%);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: bold;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        /* Print styles */
+        @media print {
+            body { background: white !important; }
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            .glass-card { background: white !important; border: 1px solid #d4af37 !important; box-shadow: none !important; }
+            section { page-break-inside: avoid; }
+            #hasil-ujian, #sertifikat-section { display: block !important; }
+            #pembuka-ujian, #form-identitas, #area-ujian, #ujian-subjektif { display: none !important; }
+            footer, nav, .no-print { display: none !important; }
+            .certificate { page-break-inside: avoid; border: 3px double #000 !important; }
+        }
+        .print-only { display: none; }
+        
+        /* Modal */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+        
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in-up { animation: fadeInUp 0.6s ease-out; }
+        
+        /* Chapter progress indicator */
+        .chapter-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin: 0 2px; }
+        .chapter-dot.completed { background: #10b981; }
+        .chapter-dot.incomplete { background: #d1d5db; }
+        .chapter-dot.unknown { background: #fbbf24; }
+    </style>
+</head>
+<body class="bg-luxury-pink text-luxury-dark font-sans antialiased selection:bg-luxury-gold selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-luxury-gold/20 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="text-luxury-purple hover:text-luxury-gold transition-colors" title="Beranda">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                </a>
+                <div>
+                    <div class="font-serif text-sm md:text-lg font-bold text-luxury-purple">Ujian Akhir Semester</div>
+                    <div class="font-arabic text-xs text-luxury-gold text-arabic">اخْتِبَارُ نِهَايَةِ الْفَصْلِ الدِّرَاسِيِّ</div>
+                </div>
+            </div>
+            <div id="timer-display" class="hidden text-sm font-bold bg-luxury-purple text-white px-4 py-2 rounded-full">
+                ⏱️ <span id="timer-text">90:00</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ SECTION 1: PEMBUKA UAS ============ -->
+    <section id="pembuka-ujian" class="pt-24 pb-16 px-6 min-h-screen">
+        <div class="max-w-5xl mx-auto">
+            <!-- Cover -->
+            <div class="relative rounded-2xl overflow-hidden shadow-2xl mb-8 bg-gradient-to-br from-luxury-purple via-luxury-purpleLight to-luxury-purple p-10 md:p-16 text-center text-white">
+                <div class="absolute inset-0 opacity-10">
+                    <div class="absolute top-10 left-10 text-9xl font-arabic text-arabic">UAS</div>
+                    <div class="absolute bottom-10 right-10 text-9xl font-arabic text-arabic">١٠</div>
+                </div>
+                <div class="relative z-10">
+                    <div class="inline-block px-4 py-1.5 bg-luxury-gold/20 border border-luxury-gold/50 rounded-full text-luxury-gold text-xs font-bold tracking-widest uppercase mb-6">E-MODUL BAHASA ARAB • MADRASAH ALIYAH</div>
+                    <div class="text-6xl mb-4">🎓</div>
+                    <h1 class="font-arabic text-4xl md:text-6xl font-bold text-luxury-gold leading-tight text-arabic mb-4">
+                        اخْتِبَارُ نِهَايَةِ <br>الْفَصْلِ الدِّرَاسِيِّ
+                    </h1>
+                    <h2 class="font-serif text-2xl md:text-3xl font-semibold mb-4">Ujian Akhir Semester</h2>
+                    <div class="h-1 w-32 bg-luxury-gold mx-auto rounded-full mb-6"></div>
+                    <p class="text-white/80 max-w-2xl mx-auto">Evaluasi komprehensif seluruh materi Bab 1–9: Salam, Kabar, Kosakata Perkenalan, Memperkenalkan Diri, Dialog, Identitas Pribadi, Kehidupan Sehari-hari, hingga Menulis Paragraf.</p>
+                    <div class="mt-8 flex flex-wrap justify-center gap-4 text-sm">
+                        <div class="bg-white/10 px-4 py-2 rounded-lg"><span class="text-luxury-gold font-bold">📚</span> Cakupan: Bab 1–9</div>
+                        <div class="bg-white/10 px-4 py-2 rounded-lg"><span class="text-luxury-gold font-bold">⏱️</span> Waktu: 90 Menit</div>
+                        <div class="bg-white/10 px-4 py-2 rounded-lg"><span class="text-luxury-gold font-bold">📝</span> 40 Soal Objektif</div>
+                        <div class="bg-white/10 px-4 py-2 rounded-lg"><span class="text-luxury-gold font-bold">💯</span> Nilai Maks: 100</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tujuan & Cakupan -->
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 flex items-center gap-2">🎯 Tujuan Evaluasi</h3>
+                    <ul class="space-y-2 text-sm text-luxury-purple/80">
+                        <li class="flex gap-2"><span class="text-luxury-gold">✦</span>Mengukur penguasaan komprehensif materi Bab 1–9.</li>
+                        <li class="flex gap-2"><span class="text-luxury-gold">✦</span>Mengevaluasi 4 maharah: istima', kalam, qira'ah, kitabah.</li>
+                        <li class="flex gap-2"><span class="text-luxury-gold">✦</span>Menilai kemampuan menerapkan qawaid dalam konteks nyata.</li>
+                        <li class="flex gap-2"><span class="text-luxury-gold">✦</span>Menentukan kelayakan penerimaan sertifikat penyelesaian e-modul.</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 flex items-center gap-2">📋 Cakupan Materi</h3>
+                    <ul class="space-y-2 text-sm text-luxury-purple/80">
+                        <li class="flex gap-2"><span class="text-luxury-gold">✦</span><strong>Bab 1:</strong> التَّحِيَّاتُ وَالسَّلَامُ</li>
+                        <li class="flex gap-2"><span class="text-luxury-gold">✦</span><strong>Bab 2:</strong> السُّؤَالُ عَنِ الْحَالِ</li>
+                        <li class="flex gap-2"><span class="text-luxury-gold">✦</span><strong>Bab 3:</strong> مُفْرَدَاتُ التَّعَارُفِ</li>
+                        <li class="flex gap-2"><span class="text-luxury-gold">✦</span><strong>Bab 4:</strong> التَّعْرِيفُ بِالنَّفْسِ وَالْغَيْرِ</li>
+                        <li class="flex gap-2"><span class="text-luxury-gold">✦</span><strong>Bab 6:</strong> الْحِوَارُ عَنِ التَّحِيَّاتِ</li>
+                        <li class="flex gap-2"><span class="text-luxury-gold">✦</span><strong>Bab 7:</strong> الْبَيَانَاتُ الشَّخْصِيَّةُ</li>
+                        <li class="flex gap-2"><span class="text-luxury-gold">✦</span><strong>Bab 8:</strong> التَّعَارُفُ فِي الْحَيَاةِ الْيَوْمِيَّةِ</li>
+                        <li class="flex gap-2"><span class="text-luxury-gold">✦</span><strong>Bab 9:</strong> كِتَابَةُ فِقْرَةٍ عَنِ النَّفْسِ</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Kisi-kisi -->
+            <div class="glass-card p-6 rounded-xl mb-8">
+                <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 flex items-center gap-2">📊 Kisi-kisi Ujian</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-luxury-purple text-white">
+                            <tr>
+                                <th class="p-3 rounded-tl-lg text-left">Bagian</th>
+                                <th class="p-3 text-center">Jumlah Soal</th>
+                                <th class="p-3 text-center">Bobot/Soal</th>
+                                <th class="p-3 rounded-tr-lg text-center">Skor Maks</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr class="hover:bg-luxury-pink"><td class="p-3">A. Pilihan Ganda</td><td class="p-3 text-center">20</td><td class="p-3 text-center">2</td><td class="p-3 text-center font-bold">40</td></tr>
+                            <tr class="hover:bg-luxury-pink"><td class="p-3">B. Menjodohkan</td><td class="p-3 text-center">5</td><td class="p-3 text-center">2</td><td class="p-3 text-center font-bold">10</td></tr>
+                            <tr class="hover:bg-luxury-pink"><td class="p-3">C. Melengkapi Kalimat</td><td class="p-3 text-center">5</td><td class="p-3 text-center">2</td><td class="p-3 text-center font-bold">10</td></tr>
+                            <tr class="hover:bg-luxury-pink"><td class="p-3">D. Istimā' (Menyimak)</td><td class="p-3 text-center">5</td><td class="p-3 text-center">2</td><td class="p-3 text-center font-bold">10</td></tr>
+                            <tr class="hover:bg-luxury-pink"><td class="p-3">E. Qirā'ah (Membaca)</td><td class="p-3 text-center">5</td><td class="p-3 text-center">2</td><td class="p-3 text-center font-bold">10</td></tr>
+                            <tr class="hover:bg-luxury-pink bg-luxury-gold/10"><td class="p-3 font-bold">F. Kalām (Berbicara)</td><td class="p-3 text-center">1</td><td class="p-3 text-center">10</td><td class="p-3 text-center font-bold">10</td></tr>
+                            <tr class="hover:bg-luxury-pink bg-luxury-gold/10"><td class="p-3 font-bold">G. Kitābah (Menulis)</td><td class="p-3 text-center">1</td><td class="p-3 text-center">10</td><td class="p-3 text-center font-bold">10</td></tr>
+                            <tr class="bg-luxury-purple text-white font-bold"><td class="p-3 rounded-bl-lg">TOTAL</td><td class="p-3 text-center">42</td><td class="p-3 text-center">—</td><td class="p-3 text-center rounded-br-lg">100</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-xs text-luxury-purple/60 mt-3 italic">*Catatan: Bagian A–E (40 soal objektif) masing-masing berbobot 2 poin, total 80 poin. Bagian F & G dinilai manual oleh guru.</p>
+            </div>
+
+            <!-- Petunjuk -->
+            <div class="glass-card p-6 rounded-xl mb-8">
+                <h3 class="font-serif text-xl font-bold text-luxury-purple mb-4 flex items-center gap-2">📖 Petunjuk Ujian</h3>
+                <div class="grid md:grid-cols-2 gap-4 text-sm text-luxury-purple/80">
+                    <div>
+                        <h4 class="font-bold text-luxury-purple mb-2">Sebelum Ujian:</h4>
+                        <ol class="space-y-1 list-decimal list-inside">
+                            <li>Isi identitas diri dengan lengkap dan benar.</li>
+                            <li>Pastikan perangkat dalam kondisi baik.</li>
+                            <li>Pastikan koneksi internet stabil (untuk audio TTS).</li>
+                            <li>Siapkan kertas dan pena untuk catatan.</li>
+                            <li>Berdoa sebelum memulai ujian.</li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-luxury-purple mb-2">Saat Ujian:</h4>
+                        <ol class="space-y-1 list-decimal list-inside" start="6">
+                            <li>Waktu ujian objektif: <strong>90 menit</strong>.</li>
+                            <li>Kerjakan soal secara berurutan atau acak.</li>
+                            <li>Gunakan tombol 🚩 untuk menandai soal ragu.</li>
+                            <li>Periksa kembali sebelum mengakhiri.</li>
+                            <li>Kerjakan bagian subjektif dengan sungguh-sungguh.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Persetujuan -->
+            <div class="glass-card p-6 rounded-xl border-2 border-luxury-gold/30">
+                <label class="flex items-start gap-3 cursor-pointer">
+                    <input type="checkbox" id="persetujuan" class="mt-1 w-5 h-5 accent-luxury-gold">
+                    <span class="text-sm text-luxury-purple">
+                        Saya menyatakan <strong>siap mengikuti Ujian Akhir Semester</strong> dengan penuh kejujuran dan integritas. Saya memahami bahwa jawaban akan tersimpan secara lokal di perangkat dan tidak dikirim ke server eksternal.
+                    </span>
+                </label>
+                <button onclick="goToForm()" id="btn-mulai-ujian" disabled class="mt-4 w-full px-6 py-4 bg-luxury-purple text-white font-bold rounded-lg hover:bg-luxury-purpleLight transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                    📝 Lanjutkan ke Formulir Identitas
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 2: FORMULIR IDENTITAS ============ -->
+    <section id="form-identitas" class="pt-24 pb-16 px-6 min-h-screen hidden">
+        <div class="max-w-2xl mx-auto">
+            <div class="glass-card p-8 rounded-2xl shadow-2xl">
+                <div class="text-center mb-6">
+                    <div class="w-20 h-20 bg-luxury-purple rounded-full mx-auto flex items-center justify-center text-white text-3xl mb-4">👤</div>
+                    <h2 class="font-serif text-2xl font-bold text-luxury-purple">Identitas Peserta Ujian</h2>
+                    <p class="text-sm text-luxury-purple/60 mt-1">Isi data berikut dengan lengkap dan benar</p>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-sm font-semibold text-luxury-purple block mb-1">Nama Lengkap <span class="text-red-500">*</span></label>
+                        <input type="text" id="input-nama" class="w-full p-3 border border-luxury-purple/30 rounded-lg focus:outline-none focus:border-luxury-gold" placeholder="Masukkan nama lengkap">
+                    </div>
+                    <div>
+                        <label class="text-sm font-semibold text-luxury-purple block mb-1">Kelas <span class="text-red-500">*</span></label>
+                        <select id="input-kelas" class="w-full p-3 border border-luxury-purple/30 rounded-lg focus:outline-none focus:border-luxury-gold bg-white">
+                            <option value="">-- Pilih Kelas --</option>
+                            <option>X MA</option>
+                            <option>XI MA</option>
+                            <option>XII MA</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-sm font-semibold text-luxury-purple block mb-1">Nomor Peserta <span class="text-red-500">*</span></label>
+                        <input type="text" id="input-nomor" class="w-full p-3 border border-luxury-purple/30 rounded-lg focus:outline-none focus:border-luxury-gold" placeholder="Contoh: 001">
+                    </div>
+                </div>
+                <div class="flex gap-3 mt-6">
+                    <button onclick="backToPembuka()" class="flex-1 px-4 py-3 border border-luxury-purple text-luxury-purple rounded-lg hover:bg-luxury-purple hover:text-white transition-all">← Kembali</button>
+                    <button onclick="startExam()" id="btn-start-exam" class="flex-1 px-4 py-3 bg-luxury-gold text-white font-bold rounded-lg hover:bg-luxury-purple transition-all">Mulai Ujian →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 3: AREA UJIAN OBJEKTIF ============ -->
+    <section id="area-ujian" class="pt-24 pb-16 px-6 hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-6">
+                <!-- Sidebar Navigasi -->
+                <div class="md:col-span-1">
+                    <div class="glass-card p-4 rounded-xl sticky top-20">
+                        <h4 class="font-bold text-luxury-purple mb-3 text-sm">📋 Navigasi Soal</h4>
+                        <div class="grid grid-cols-5 gap-1 mb-4" id="question-nav"></div>
+                        <div class="text-xs text-luxury-purple/60 space-y-1 mt-3 border-t pt-3">
+                            <div class="flex items-center gap-2"><span class="w-3 h-3 bg-white border border-luxury-purple/30 rounded"></span>Belum dijawab</div>
+                            <div class="flex items-center gap-2"><span class="w-3 h-3 bg-luxury-gold rounded"></span>Sudah dijawab</div>
+                            <div class="flex items-center gap-2"><span class="w-3 h-3 bg-yellow-400 rounded"></span>Ditandai ragu</div>
+                        </div>
+                        <div class="mt-3 pt-3 border-t text-xs">
+                            <p class="text-luxury-purple/70">Terjawab: <span id="answered-count" class="font-bold text-luxury-gold">0</span>/40</p>
+                            <p class="text-luxury-purple/70">Ditandai: <span id="flagged-count" class="font-bold text-yellow-600">0</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konten Soal -->
+                <div class="md:col-span-3">
+                    <div class="glass-card p-6 md:p-8 rounded-xl min-h-[500px]">
+                        <div class="flex justify-between items-center mb-4 pb-4 border-b border-luxury-gold/20">
+                            <div>
+                                <span class="text-xs text-luxury-purple/60 uppercase tracking-wider">Soal</span>
+                                <h3 class="font-serif text-xl font-bold text-luxury-purple">Nomor <span id="current-q-num">1</span> dari 40</h3>
+                            </div>
+                            <button onclick="toggleFlag()" id="btn-flag" class="px-3 py-2 border border-yellow-500 text-yellow-600 rounded-lg hover:bg-yellow-50 text-sm flex items-center gap-1">
+                                🚩 <span id="flag-text">Tandai Ragu</span>
+                            </button>
+                        </div>
+                        <div id="question-content" class="mb-6"></div>
+                        <div class="flex justify-between gap-3 pt-4 border-t border-luxury-gold/20">
+                            <button onclick="prevQuestion()" id="btn-prev" class="px-4 py-2 border border-luxury-purple text-luxury-purple rounded-lg hover:bg-luxury-purple hover:text-white transition-all text-sm">← Sebelumnya</button>
+                            <button onclick="nextQuestion()" id="btn-next" class="px-4 py-2 bg-luxury-purple text-white rounded-lg hover:bg-luxury-purpleLight transition-all text-sm">Selanjutnya →</button>
+                            <button onclick="confirmSubmit()" id="btn-submit" class="hidden px-6 py-2 bg-luxury-gold text-white font-bold rounded-lg hover:bg-luxury-purple transition-all text-sm">✨ Selesaikan Ujian</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 4: UJIAN SUBJEKTIF ============ -->
+    <section id="ujian-subjektif" class="pt-24 pb-16 px-6 hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-8">
+                <div class="inline-block px-4 py-1.5 bg-luxury-gold/20 text-luxury-purple text-xs font-bold tracking-widest uppercase rounded-full mb-3">BAGIAN SUBJEKTIF</div>
+                <h2 class="font-serif text-3xl font-bold text-luxury-purple">Kalām & Kitābah</h2>
+                <p class="text-luxury-purple/60 mt-2 text-sm">Bagian ini dinilai manual oleh guru. Kerjakan dengan sungguh-sungguh.</p>
+            </div>
+
+            <!-- Kalam -->
+            <div class="glass-card p-6 md:p-8 rounded-xl mb-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-12 h-12 bg-luxury-gold rounded-full flex items-center justify-center text-white text-xl">🗣️</div>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-luxury-purple">F. Kalām (Berbicara) — 10 Poin</h3>
+                        <p class="text-xs text-luxury-purple/60">Rekam perkenalan diri Anda dalam bahasa Arab (minimal 8 kalimat)</p>
+                    </div>
+                </div>
+                <div class="bg-luxury-pink p-4 rounded-lg mb-4 text-sm">
+                    <p class="font-semibold mb-2">📋 Panduan Perkenalan:</p>
+                    <ul class="list-disc list-inside text-luxury-purple/70 space-y-1">
+                        <li>Ucapkan salam pembuka</li>
+                        <li>Sebutkan nama lengkap, tanggal lahir, dan asal</li>
+                        <li>Ceritakan keluarga, sekolah, dan hobi</li>
+                        <li>Sampaikan cita-cita dan harapan</li>
+                        <li>Akhiri dengan ungkapan penutup</li>
+                    </ul>
+                </div>
+                <div class="flex gap-2 mb-3">
+                    <button onclick="startRecording()" id="record-btn" class="flex-1 px-4 py-3 bg-luxury-purple text-white rounded-lg hover:bg-luxury-purpleLight flex items-center justify-center gap-2 font-semibold">
+                        🎙️ Mulai Rekam
+                    </button>
+                    <button onclick="speakArabic('السَّلَامُ عَلَيْكُمْ. اسْمِي ... وُلِدْتُ فِي ... أَسْكُنُ فِي ... وَالِدِي ... هِوَايَتِي ... أُرِيدُ أَنْ أَكُونَ ...')" class="px-4 py-3 bg-luxury-gold text-white rounded-lg hover:bg-luxury-purple flex items-center gap-2">
+                        🔊 Contoh
+                    </button>
+                </div>
+                <div id="recording-status" class="text-sm hidden mb-3"></div>
+                <div id="audio-player-container" class="hidden mb-3"></div>
+                <button onclick="document.getElementById('rubrik-modal').classList.remove('hidden')" class="w-full px-4 py-2 border border-luxury-gold text-luxury-gold rounded-lg hover:bg-luxury-gold hover:text-white text-sm">📋 Lihat Rubrik Penilaian Kalam</button>
+            </div>
+
+            <!-- Kitabah -->
+            <div class="glass-card p-6 md:p-8 rounded-xl mb-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-12 h-12 bg-luxury-gold rounded-full flex items-center justify-center text-white text-xl">✍️</div>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-luxury-purple">G. Kitābah (Menulis) — 10 Poin</h3>
+                        <p class="text-xs text-luxury-purple/60">Tulislah judul dan paragraf perkenalan diri dalam bahasa Arab (8-10 kalimat)</p>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-sm font-semibold text-luxury-purple block mb-2">📌 Judul Paragraf:</label>
+                        <input type="text" id="kitabah-title" class="w-full p-3 border border-luxury-purple/30 rounded-lg font-arabic text-arabic text-lg focus:outline-none focus:border-luxury-gold" dir="rtl" placeholder="مِثَال: تَعَارُفٌ بِالنَّفْسِ">
+                    </div>
+                    <div>
+                        <label class="text-sm font-semibold text-luxury-purple block mb-2">📝 Isi Paragraf (8-10 kalimat):</label>
+                        <textarea id="kitabah-content" class="w-full p-3 border border-luxury-purple/30 rounded-lg min-h-[200px] font-arabic text-arabic text-lg focus:outline-none focus:border-luxury-gold" dir="rtl" placeholder="اُكْتُبْ فِقْرَةً عَنْ نَفْسِكَ... (اسمك، تاريخ ميلادك، عنوانك، عائلتك، مدرستك، هوايتك، طموحك، آمالك)"></textarea>
+                        <p class="text-xs text-luxury-purple/60 mt-1">Jumlah karakter: <span id="kitabah-count">0</span> | Kalimat (perkiraan): <span id="kitabah-sentences">0</span></p>
+                    </div>
+                </div>
+                <div class="flex gap-2 mt-4">
+                    <button onclick="saveKitabah()" class="flex-1 px-4 py-2 bg-luxury-purple text-white rounded-lg hover:bg-luxury-purpleLight text-sm">💾 Simpan Jawaban</button>
+                    <button onclick="document.getElementById('rubrik-modal').classList.remove('hidden')" class="flex-1 px-4 py-2 border border-luxury-gold text-luxury-gold rounded-lg hover:bg-luxury-gold hover:text-white text-sm">📋 Lihat Rubrik Kitabah</button>
+                </div>
+                <div id="kitabah-saved" class="mt-2 text-sm text-green-600 hidden">✓ Jawaban tersimpan di perangkat Anda</div>
+            </div>
+
+            <!-- Tombol Selesai -->
+            <div class="text-center">
+                <button onclick="finishAllExam()" class="px-10 py-4 bg-luxury-gold text-white font-bold rounded-lg hover:bg-luxury-purple transition-all shadow-lg text-lg">
+                    ✨ Selesaikan Seluruh Ujian & Lihat Hasil
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SECTION 5: HASIL UJIAN ============ -->
+    <section id="hasil-ujian" class="pt-24 pb-16 px-6 hidden">
+        <div class="max-w-5xl mx-auto">
+            <!-- Header Hasil -->
+            <div class="text-center mb-8">
+                <div class="inline-block px-4 py-1.5 bg-luxury-gold/20 text-luxury-purple text-xs font-bold tracking-widest uppercase rounded-full mb-3">HASIL UJIAN AKHIR SEMESTER</div>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-luxury-purple">نتيجة الاختبار</h2>
+                <p class="text-luxury-purple/60 mt-2">Hasil Evaluasi UAS Bahasa Arab</p>
+            </div>
+
+            <!-- Identitas -->
+            <div class="glass-card p-6 rounded-xl mb-6">
+                <h3 class="font-serif text-lg font-bold text-luxury-purple mb-3">👤 Identitas Peserta</h3>
+                <div class="grid md:grid-cols-3 gap-4 text-sm">
+                    <div><span class="text-luxury-purple/60">Nama:</span><p class="font-bold text-luxury-purple" id="hasil-nama">-</p></div>
+                    <div><span class="text-luxury-purple/60">Kelas:</span><p class="font-bold text-luxury-purple" id="hasil-kelas">-</p></div>
+                    <div><span class="text-luxury-purple/60">Nomor Peserta:</span><p class="font-bold text-luxury-purple" id="hasil-nomor">-</p></div>
+                    <div><span class="text-luxury-purple/60">Tanggal Ujian:</span><p class="font-bold text-luxury-purple" id="hasil-tanggal">-</p></div>
+                    <div><span class="text-luxury-purple/60">Waktu Pengerjaan:</span><p class="font-bold text-luxury-purple" id="hasil-waktu">-</p></div>
+                    <div><span class="text-luxury-purple/60">Status:</span><p class="font-bold text-luxury-purple" id="hasil-status-ujian">-</p></div>
+                </div>
+            </div>
+
+            <!-- Nilai -->
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="font-serif text-lg font-bold text-luxury-purple mb-4">📊 Rincian Nilai</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center p-3 bg-luxury-pink rounded"><span class="text-sm">A. Pilihan Ganda (20 soal)</span><span class="font-bold text-luxury-purple"><span id="nilai-pg">0</span>/40</span></div>
+                        <div class="flex justify-between items-center p-3 bg-luxury-pink rounded"><span class="text-sm">B. Menjodohkan (5 soal)</span><span class="font-bold text-luxury-purple"><span id="nilai-match">0</span>/10</span></div>
+                        <div class="flex justify-between items-center p-3 bg-luxury-pink rounded"><span class="text-sm">C. Melengkapi (5 soal)</span><span class="font-bold text-luxury-purple"><span id="nilai-fill">0</span>/10</span></div>
+                        <div class="flex justify-between items-center p-3 bg-luxury-pink rounded"><span class="text-sm">D. Istimā' (5 soal)</span><span class="font-bold text-luxury-purple"><span id="nilai-istima">0</span>/10</span></div>
+                        <div class="flex justify-between items-center p-3 bg-luxury-pink rounded"><span class="text-sm">E. Qirā'ah (5 soal)</span><span class="font-bold text-luxury-purple"><span id="nilai-qira">0</span>/10</span></div>
+                        <div class="border-t pt-3 mt-3">
+                            <div class="flex justify-between items-center p-3 bg-luxury-gold/20 rounded font-bold"><span class="text-sm">Total Nilai Objektif</span><span class="text-luxury-gold text-lg"><span id="nilai-objektif">0</span>/80</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="font-serif text-lg font-bold text-luxury-purple mb-4">🏆 Nilai Akhir</h3>
+                    <div class="text-center mb-4">
+                        <div id="score-circle" class="w-32 h-32 rounded-full mx-auto flex items-center justify-center text-4xl font-bold text-white bg-luxury-purple mb-3">
+                            <span id="nilai-akhir">0</span>
+                        </div>
+                        <p class="text-sm text-luxury-purple/60">dari 100</p>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center p-3 bg-luxury-pink rounded"><span class="text-sm">F. Kalām (dinilai guru)</span>
+                            <input type="number" id="nilai-kalam-input" min="0" max="10" value="0" class="w-20 p-1 border border-luxury-purple/30 rounded text-center font-bold" onchange="hitungNilaiAkhir()">
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-luxury-pink rounded"><span class="text-sm">G. Kitābah (dinilai guru)</span>
+                            <input type="number" id="nilai-kitabah-input" min="0" max="10" value="0" class="w-20 p-1 border border-luxury-purple/30 rounded text-center font-bold" onchange="hitungNilaiAkhir()">
+                        </div>
+                        <div class="border-t pt-3 mt-3">
+                            <div class="flex justify-between items-center p-3 bg-luxury-purple text-white rounded font-bold"><span>Predikat</span><span id="predikat" class="text-luxury-gold text-lg">-</span></div>
+                            <div class="flex justify-between items-center p-3 bg-luxury-purple text-white rounded font-bold mt-2"><span>Status</span><span id="status-tuntas" class="text-luxury-gold text-lg">-</span></div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-luxury-purple/60 mt-3 italic text-center">*Guru dapat mengisi nilai Kalam & Kitabah pada kolom di atas</p>
+                </div>
+            </div>
+
+            <!-- Pembahasan -->
+            <div class="glass-card p-6 rounded-xl mb-6">
+                <h3 class="font-serif text-lg font-bold text-luxury-purple mb-4">📖 Pembahasan Soal Objektif</h3>
+                <div id="pembahasan-container" class="space-y-3"></div>
+            </div>
+
+            <!-- Remedial & Pengayaan -->
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                <div class="glass-card p-6 rounded-xl border-l-4 border-l-yellow-500">
+                    <h3 class="font-serif text-lg font-bold text-luxury-purple mb-3">📚 Program Remedial</h3>
+                    <p class="text-sm text-luxury-purple/70 mb-3">Bagi peserta yang belum mencapai batas ketuntasan (75):</p>
+                    <ul class="text-sm text-luxury-purple/70 space-y-1 list-disc list-inside">
+                        <li>Pelajari kembali bab yang masih lemah</li>
+                        <li>Kerjakan ulang latihan interaktif di setiap bab</li>
+                        <li>Konsultasi dengan guru untuk bimbingan khusus</li>
+                        <li>Ikuti ujian remedial setelah persiapan matang</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-6 rounded-xl border-l-4 border-l-green-500">
+                    <h3 class="font-serif text-lg font-bold text-luxury-purple mb-3">🌟 Program Pengayaan</h3>
+                    <p class="text-sm text-luxury-purple/70 mb-3">Bagi peserta yang telah mencapai ketuntasan:</p>
+                    <ul class="text-sm text-luxury-purple/70 space-y-1 list-disc list-inside">
+                        <li>Baca teks Arab di luar materi untuk memperkaya kosakata</li>
+                        <li>Praktik percakapan bahasa Arab dengan teman</li>
+                        <li>Tulis jurnal harian dalam bahasa Arab</li>
+                        <li>Ikuti kompetisi bahasa Arab tingkat daerah/nasional</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Refleksi Akhir -->
+            <div class="glass-card p-6 rounded-xl mb-6">
+                <h3 class="font-serif text-lg font-bold text-luxury-purple mb-3">📝 Refleksi Akhir Pembelajaran</h3>
+                <p class="text-sm text-luxury-purple/70 mb-4">Centanglah pernyataan berikut berdasarkan pengalaman Anda selama mengikuti e-modul ini:</p>
+                <div class="space-y-3 mb-4">
+                    <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" class="mt-1 w-5 h-5 accent-luxury-gold final-check"><span class="text-sm">Saya telah menyelesaikan seluruh 9 bab e-modul dengan sungguh-sungguh.</span></label>
+                    <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" class="mt-1 w-5 h-5 accent-luxury-gold final-check"><span class="text-sm">Saya mampu melakukan perkenalan dalam bahasa Arab dengan percaya diri.</span></label>
+                    <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" class="mt-1 w-5 h-5 accent-luxury-gold final-check"><span class="text-sm">Saya memahami kaidah tata bahasa Arab dasar (dhamir, huruf jar, idhafah, fi'il mudhari').</span></label>
+                    <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" class="mt-1 w-5 h-5 accent-luxury-gold final-check"><span class="text-sm">Saya mampu menulis paragraf bahasa Arab tentang diri sendiri.</span></label>
+                    <label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" class="mt-1 w-5 h-5 accent-luxury-gold final-check"><span class="text-sm">Saya termotivasi untuk terus belajar bahasa Arab di masa depan.</span></label>
+                </div>
+                <div>
+                    <label class="text-sm font-semibold text-luxury-purple block mb-2">💭 Tanggapan Pribadi:</label>
+                    <textarea id="final-reflection" class="w-full p-3 border border-luxury-purple/30 rounded-lg min-h-[100px] focus:outline-none focus:border-luxury-gold" placeholder="Tuliskan kesan, pengalaman, dan harapan Anda setelah menyelesaikan e-modul ini..."></textarea>
+                    <button onclick="saveFinalReflection()" class="mt-2 px-4 py-2 bg-luxury-purple text-white rounded text-sm hover:bg-luxury-purpleLight">💾 Simpan Refleksi</button>
+                    <span id="final-reflection-saved" class="ml-2 text-sm text-green-600 hidden">✓ Tersimpan</span>
+                </div>
+            </div>
+
+            <!-- Ucapan Penutup -->
+            <div class="glass-card p-8 rounded-xl text-center bg-gradient-to-br from-luxury-purple to-luxury-purpleLight text-white mb-6">
+                <div class="text-5xl mb-3">🎉</div>
+                <h3 class="font-serif text-2xl font-bold text-luxury-gold mb-2">بارك الله فيكم</h3>
+                <p class="text-white/90 mb-2">Selamat! Anda telah menyelesaikan seluruh rangkaian pembelajaran e-modul <strong>"Salam dan Perkenalan"</strong>.</p>
+                <p class="text-sm text-white/70 italic">"طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ" — Menuntut ilmu adalah kewajiban setiap Muslim.</p>
+                <p class="text-sm text-white/80 mt-3">Teruslah belajar dan tingkatkan kemampuan bahasa Arab Anda. Sampai jumpa di pembelajaran berikutnya!</p>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <div class="flex flex-wrap justify-center gap-3 no-print mb-8">
+                <button onclick="window.print()" class="px-6 py-3 bg-luxury-gold text-white font-bold rounded-lg hover:bg-luxury-purple transition-all flex items-center gap-2">
+                    🖨️ Cetak / Simpan PDF
+                </button>
+                <a href="9.html" class="px-6 py-3 border border-luxury-purple text-luxury-purple rounded-lg hover:bg-luxury-purple hover:text-white transition-all flex items-center gap-2">
+                    ← Kembali ke Bab 9
+                </a>
+                <a href="index.html" class="px-6 py-3 border border-luxury-gold text-luxury-gold rounded-lg hover:bg-luxury-gold hover:text-white transition-all flex items-center gap-2">
+                    🏠 Beranda
+                </a>
+            </div>
+
+            <!-- ============ SERTIFIKAT DIGITAL ============ -->
+            <div id="sertifikat-section" class="mb-8">
+                <div class="text-center mb-6">
+                    <div class="inline-block px-4 py-1.5 bg-luxury-gold/20 text-luxury-purple text-xs font-bold tracking-widest uppercase rounded-full mb-3">SERTIFIKAT PENYELESAIAN</div>
+                    <h2 class="font-serif text-3xl font-bold text-luxury-purple">شَهَادَةُ إِتْمَامِ التَّعَلُّمِ</h2>
+                    <p class="text-luxury-purple/60 mt-2 text-sm">Sertifikat Digital Penyelesaian E-Modul</p>
+                </div>
+
+                <div id="certificate-status" class="glass-card p-6 rounded-xl mb-6">
+                    <!-- Status akan diisi oleh JS -->
+                </div>
+
+                <div id="certificate-container" class="hidden">
+                    <div class="certificate rounded-2xl shadow-2xl text-center" id="certificate-content">
+                        <div class="flex justify-center mb-4">
+                            <div class="certificate-seal">
+                                <div class="text-center">
+                                    <div class="text-xs">E-MODUL</div>
+                                    <div class="text-lg">✦</div>
+                                    <div class="text-xs">2026</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs uppercase tracking-widest text-luxury-purple/60 mb-2">Sertifikat Penyelesaian</p>
+                        <h3 class="font-serif text-3xl font-bold text-luxury-purple mb-4">Diberikan Kepada</h3>
+                        <h2 class="font-serif text-4xl font-bold gold-gradient-text mb-2" id="cert-name">Nama Peserta</h2>
+                        <div class="h-0.5 w-64 bg-luxury-gold mx-auto my-4"></div>
+                        <p class="text-sm text-luxury-purple/70 mb-4">Kelas: <span id="cert-class" class="font-bold text-luxury-purple">-</span> | Tanggal: <span id="cert-date" class="font-bold text-luxury-purple">-</span></p>
+                        <p class="text-luxury-purple/80 leading-relaxed max-w-2xl mx-auto mb-4">
+                            Telah menyelesaikan seluruh rangkaian pembelajaran pada e-modul
+                        </p>
+                        <h4 class="font-arabic text-2xl text-luxury-purple font-bold text-arabic mb-1">التَّحِيَّاتُ وَالتَّعَارُفُ</h4>
+                        <p class="font-serif text-lg text-luxury-purple italic mb-4">Salam dan Perkenalan</p>
+                        <p class="text-sm text-luxury-purple/70 max-w-xl mx-auto mb-6">
+                            dengan nilai akhir <strong class="text-luxury-gold text-lg" id="cert-score">-</strong> dan predikat <strong class="text-luxury-gold" id="cert-predicate">-</strong>
+                        </p>
+                        <div class="grid grid-cols-2 gap-8 max-w-md mx-auto text-sm">
+                            <div>
+                                <p class="text-luxury-purple/60 text-xs">Penyusun</p>
+                                <p class="font-bold text-luxury-purple border-b border-luxury-gold pb-1 mb-1">Rasyadah Salsabila</p>
+                                <p class="text-xs text-luxury-purple/60">S1 Pendidikan Bahasa Arab<br>IAIN Curup</p>
+                            </div>
+                            <div>
+                                <p class="text-luxury-purple/60 text-xs">Nilai Akhir</p>
+                                <p class="font-bold text-luxury-gold text-2xl mb-1" id="cert-score-2">-</p>
+                                <p class="text-xs text-luxury-purple/60">dari 100</p>
+                            </div>
+                        </div>
+                        <div class="mt-8 pt-4 border-t border-luxury-gold/30">
+                            <p class="text-xs text-luxury-purple/50 italic">
+                                *Sertifikat ini merupakan apresiasi penyelesaian e-modul, bukan sertifikat akademik resmi.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="text-center mt-6 no-print">
+                        <button onclick="printCertificate()" class="px-8 py-3 bg-luxury-gold text-white font-bold rounded-lg hover:bg-luxury-purple transition-all shadow-lg flex items-center gap-2 mx-auto">
+                            🖨️ Cetak Sertifikat
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-luxury-purple text-white py-8 border-t border-luxury-gold/20 no-print">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h4 class="font-serif text-xl font-bold gold-gradient-text mb-2">اخْتِبَارُ نِهَايَةِ الْفَصْلِ الدِّرَاسِيِّ</h4>
+            <p class="text-white/60 text-sm">Ujian Akhir Semester - E-Modul Bahasa Arab</p>
+            <p class="text-white/40 text-xs mt-2">© 2026 Rasyadah Salsabila. Hak Cipta Dilindungi.</p>
+            <p class="text-white/50 text-xs mt-2 italic">Ini adalah halaman terakhir e-modul "Salam dan Perkenalan". Terima kasih telah belajar bersama.</p>
+        </div>
+    </footer>
+
+    <!-- Modal Konfirmasi Submit -->
+    <div id="modal-confirm" class="modal-overlay hidden">
+        <div class="bg-white rounded-xl max-w-md w-full p-6">
+            <h3 class="font-serif text-xl font-bold text-luxury-purple mb-3">⚠️ Konfirmasi Pengumpulan</h3>
+            <p class="text-sm text-luxury-purple/70 mb-3">Apakah Anda yakin ingin mengakhiri ujian objektif?</p>
+            <div id="unanswered-info" class="bg-yellow-50 border border-yellow-300 p-3 rounded mb-4 text-sm"></div>
+            <div class="flex gap-2">
+                <button onclick="closeModal('modal-confirm')" class="flex-1 px-4 py-2 border border-luxury-purple text-luxury-purple rounded-lg hover:bg-luxury-purple hover:text-white">Kembali</button>
+                <button onclick="submitObjectiveExam()" class="flex-1 px-4 py-2 bg-luxury-gold text-white font-bold rounded-lg hover:bg-luxury-purple">Ya, Akhiri</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Waktu Habis -->
+    <div id="modal-timeup" class="modal-overlay hidden">
+        <div class="bg-white rounded-xl max-w-md w-full p-6 text-center">
+            <div class="text-5xl mb-3">⏰</div>
+            <h3 class="font-serif text-xl font-bold text-red-600 mb-3">Waktu Habis!</h3>
+            <p class="text-sm text-luxury-purple/70 mb-4">Waktu ujian objektif telah berakhir. Jawaban Anda akan disimpan otomatis.</p>
+            <button onclick="submitObjectiveExam()" class="w-full px-4 py-2 bg-luxury-gold text-white font-bold rounded-lg hover:bg-luxury-purple">Lihat Hasil</button>
+        </div>
+    </div>
+
+    <!-- Rubrik Modal -->
+    <div id="rubrik-modal" class="modal-overlay hidden">
+        <div class="bg-white rounded-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 relative">
+            <button onclick="document.getElementById('rubrik-modal').classList.add('hidden')" class="absolute top-4 right-4 text-luxury-purple hover:text-luxury-gold"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            <h3 class="font-serif text-2xl font-bold text-luxury-purple mb-4">Rubrik Penilaian Kalam & Kitabah</h3>
+            <p class="text-sm text-luxury-purple/70 mb-4 italic">⚠️ Rubrik ini digunakan sebagai panduan penilaian manual oleh guru. Tidak ada penilaian otomatis untuk berbicara atau paragraf bebas.</p>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-luxury-purple text-white">
+                        <tr><th class="p-3 rounded-tl-lg">Kriteria</th><th class="p-3">4 (Sangat Baik)</th><th class="p-3">3 (Baik)</th><th class="p-3">2 (Cukup)</th><th class="p-3 rounded-tr-lg">1 (Kurang)</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr><td class="p-3 font-semibold">Kelancaran (Kalam)</td><td class="p-3">Sangat lancar</td><td class="p-3">Lancar, sedikit ragu</td><td class="p-3">Tersendat</td><td class="p-3">Sangat tersendat</td></tr>
+                        <tr><td class="p-3 font-semibold">Pelafalan</td><td class="p-3">Sangat jelas</td><td class="p-3">Jelas, 1-2 kesalahan</td><td class="p-3">Kurang jelas</td><td class="p-3">Sulit dipahami</td></tr>
+                        <tr><td class="p-3 font-semibold">Tata Bahasa</td><td class="p-3">Sesuai kaidah</td><td class="p-3">Sedikit kesalahan</td><td class="p-3">Banyak kesalahan</td><td class="p-3">Tidak sesuai</td></tr>
+                        <tr><td class="p-3 font-semibold">Kelengkapan Isi</td><td class="p-3">8+ kalimat, detail</td><td class="p-3">6-7 kalimat</td><td class="p-3">4-5 kalimat</td><td class="p-3">Kurang dari 4</td></tr>
+                        <tr><td class="p-3 font-semibold">Struktur Paragraf</td><td class="p-3">Pembuka-isi-penutup lengkap</td><td class="p-3">Lengkap, kurang runtut</td><td class="p-3">Salah satu kurang</td><td class="p-3">Tidak lengkap</td></tr>
+                        <tr><td class="p-3 font-semibold">Ejaan & Harakat</td><td class="p-3">Tepat</td><td class="p-3">Sedikit kesalahan</td><td class="p-3">Beberapa kesalahan</td><td class="p-3">Banyak kesalahan</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-4 p-3 bg-luxury-gold/10 rounded text-sm">
+                <strong>Pedoman Konversi Nilai (skala 10):</strong><br>
+                • Skor rata-rata 3.5–4.0 = Nilai 9–10<br>
+                • Skor rata-rata 2.5–3.4 = Nilai 7–8<br>
+                • Skor rata-rata 1.5–2.4 = Nilai 5–6<br>
+                • Skor rata-rata < 1.5 = Nilai < 5
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Notice -->
+    <div id="audio-notice" class="fixed bottom-4 right-4 bg-luxury-purple text-white px-4 py-2 rounded-lg shadow-lg hidden z-[80] text-sm max-w-xs no-print">
+        <p class="flex items-center gap-2"><svg class="w-5 h-5 text-luxury-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><span>Audio menggunakan TTS browser. Install voice Arab untuk hasil terbaik.</span></p>
+    </div>
+
+    <script>
+    // ============ STATE MANAGEMENT ============
+    const EXAM_DURATION = 90 * 60 * 1000; // 90 menit dalam ms
+    const STORAGE_KEY = 'uas_exam_data';
+    let examState = {
+        started: false,
+        startTime: null,
+        identity: { nama: '', kelas: '', nomor: '' },
+        answers: {},
+        flags: new Set(),
+        currentQ: 0,
+        objectiveFinished: false,
+        subjectiveFinished: false
+    };
+
+    // ============ DATA SOAL ============
+    const questions = [
+        // === PILIHAN GANDA (1-20) ===
+        { id: 1, type: 'mcq', q: 'Apa arti dari ungkapan <span class="font-arabic text-arabic text-luxury-purple">السَّلَامُ عَلَيْكُمْ</span>?', opts: ['Selamat datang', 'Semoga keselamatan terlimpah kepadamu', 'Sampai jumpa', 'Terima kasih'], correct: 1, bab: 1, explanation: 'السَّلَامُ عَلَيْكُمْ artinya "Semoga keselamatan terlimpah kepadamu" — salam resmi dalam Islam.' },
+        { id: 2, type: 'mcq', q: 'Jawaban yang tepat untuk salam <span class="font-arabic text-arabic text-luxury-purple">السَّلَامُ عَلَيْكُمْ</span> adalah...', opts: ['أَهْلًا وَسَهْلًا', 'شُكْرًا جَزِيلًا', 'وَعَلَيْكُمُ السَّلَامُ', 'مَعَ السَّلَامَة'], correct: 2, bab: 1, explanation: 'Jawaban wajib atas salam adalah وَعَلَيْكُمُ السَّلَامُ.' },
+        { id: 3, type: 'mcq', q: 'Kata <span class="font-arabic text-arabic text-luxury-purple">تَعِبٌ</span> artinya...', opts: ['Sakit', 'Lelah', 'Sedih', 'Sibuk'], correct: 1, bab: 2, explanation: 'تَعِبٌ = lelah. Bentuk perempuannya: تَعِبَةٌ.' },
+        { id: 4, type: 'mcq', q: 'Cara menanyakan kabar kepada perempuan adalah...', opts: ['كَيْفَ حَالُكَ؟', 'كَيْفَ حَالُكُمْ؟', 'كَيْفَ حَالُكِ؟', 'كَيْفَ حَالُهُ؟'], correct: 2, bab: 2, explanation: 'كَيْفَ حَالُكِ؟ menggunakan كِ (ki) untuk perempuan (mufrad muannats).' },
+        { id: 5, type: 'mcq', q: 'Apa arti dari <span class="font-arabic text-arabic text-luxury-purple">عَائِلَةٌ</span>?', opts: ['Teman', 'Keluarga', 'Guru', 'Sekolah'], correct: 1, bab: 3, explanation: 'عَائِلَةٌ = keluarga.' },
+        { id: 6, type: 'mcq', q: 'Kata tanya untuk menanyakan tempat tinggal adalah...', opts: ['مَتَى', 'كَيْفَ', 'أَيْنَ', 'لِمَاذَا'], correct: 2, bab: 3, explanation: 'أَيْنَ = di mana, digunakan untuk menanyakan tempat.' },
+        { id: 7, type: 'mcq', q: 'Kata tunjuk untuk perempuan tunggal (dekat) adalah...', opts: ['هَذَا', 'هَذِهِ', 'هَؤُلَاءِ', 'ذَلِكَ'], correct: 1, bab: 4, explanation: 'هَذِهِ adalah kata tunjuk dekat untuk mufrad muannats (perempuan tunggal).' },
+        { id: 8, type: 'mcq', q: 'Fi\'il mudhari\' dari <span class="font-arabic text-arabic text-luxury-purple">كَتَبَ</span> untuk "أَنَا" adalah...', opts: ['يَكْتُبُ', 'تَكْتُبُ', 'أَكْتُبُ', 'نَكْتُبُ'], correct: 2, bab: 4, explanation: 'Huruf mudhari\' untuk "أَنَا" adalah أ (alif), sehingga كَتَبَ menjadi أَكْتُبُ.' },
+        { id: 9, type: 'mcq', q: 'Kata penghubung yang bermakna "karena" adalah...', opts: ['وَ', 'لِأَنَّ', 'لَكِنْ', 'ثُمَّ'], correct: 1, bab: 9, explanation: 'لِأَنَّ (lianna) berarti "karena", digunakan untuk menyatakan sebab.' },
+        { id: 10, type: 'mcq', q: 'Bentuk muannats dari <span class="font-arabic text-arabic text-luxury-purple">طَبِيبٌ</span> adalah...', opts: ['طَبِيبَةٌ', 'أَطِبَّاء', 'طِبٌّ', 'طَبِيبَان'], correct: 0, bab: 9, explanation: 'Bentuk muannats (perempuan) dari isim yang berakhiran tanpa ta marbuthah ditambahkan ـَةٌ.' },
+        { id: 11, type: 'mcq', q: 'Arti dari <span class="font-arabic text-arabic text-luxury-purple">تَارِيخُ مِيلَادِي</span> adalah...', opts: ['Nomor teleponku', 'Tanggal lahirku', 'Alamatku', 'Hobiku'], correct: 1, bab: 7, explanation: 'تَارِيخُ مِيلَادِي = tanggal lahirku (تاريخ + ميلاد + ي).' },
+        { id: 12, type: 'mcq', q: 'Angka Arab Timur untuk "7" adalah...', opts: ['٥', '٩', '٧', '٣'], correct: 2, bab: 7, explanation: '٧ adalah angka Arab Timur untuk 7 (tujuh).' },
+        { id: 13, type: 'mcq', q: 'Bulan ke-10 dalam bahasa Arab adalah...', opts: ['سِبْتَمْبَر', 'نُوَفَمْبَر', 'أُكْتُوْبَر', 'دِيسَمْبَر'], correct: 2, bab: 7, explanation: 'أُكْتُوْبَر = Oktober, bulan ke-10 dalam setahun.' },
+        { id: 14, type: 'mcq', q: 'Huruf jar yang bermakna "di / dalam" adalah...', opts: ['إِلَى', 'فِي', 'مِنْ', 'عَلَى'], correct: 1, bab: 8, explanation: 'فِي (fī) berarti "di / dalam", membuat isim setelahnya berharakat kasrah.' },
+        { id: 15, type: 'mcq', q: '"أَسْكُنُ فِي كُورُوب" artinya...', opts: ['Saya pergi ke Curup', 'Saya tinggal di Curup', 'Saya dari Curup', 'Saya kembali ke Curup'], correct: 1, bab: 8, explanation: 'أَسْكُنُ فِي كُورُوب = saya tinggal di Curup. فِي menunjukkan tempat.' },
+        { id: 16, type: 'mcq', q: 'Kata <span class="font-arabic text-arabic text-luxury-purple">صَبَاحًا</span> termasuk...', opts: ['Zharf makan', 'Zharf zaman', 'Huruf jar', 'Isim isyarah'], correct: 1, bab: 8, explanation: 'صَبَاحًا adalah zharf zaman (keterangan waktu) yang bermakna "pagi hari".' },
+        { id: 17, type: 'mcq', q: 'Bagian paragraf yang berisi detail topik adalah...', opts: ['المقدمة', 'المحتوى', 'الخاتمة', 'العنوان'], correct: 1, bab: 9, explanation: 'المحتوى (isi) adalah bagian inti paragraf yang menjelaskan detail topik.' },
+        { id: 18, type: 'mcq', q: 'Ungkapan cita-cita yang benar adalah...', opts: ['أُرِيدُ أَكُونُ طَبِيبًا', 'أُرِيدُ أَنْ أَكُونَ طَبِيبًا', 'أُرِيدُ أَنْ أَكُونَ طَبِيبٌ', 'أُرِيدُ أَنْ أَكُونَ طَبِيبٍ'], correct: 1, bab: 9, explanation: 'Rumus cita-cita: أُرِيدُ أَنْ + fi\'il mudhari\' manshub. طَبِيبًا adalah manshub karena menjadi khobar dari كَانَ.' },
+        { id: 19, type: 'mcq', q: 'Tanda baca untuk akhir kalimat tanya adalah...', opts: ['.', '،', '؟', '!'], correct: 2, bab: 9, explanation: '؟ (tanda tanya Arab) digunakan di akhir kalimat tanya (الجملة الاستفهامية).' },
+        { id: 20, type: 'mcq', q: '5 tahapan menulis yang benar adalah...', opts: ['Perencanaan, draf, pemeriksaan, perbaikan, finalisasi', 'Draf, perencanaan, pemeriksaan, finalisasi, perbaikan', 'Pemeriksaan, perencanaan, draf, perbaikan, finalisasi', 'Perencanaan, pemeriksaan, draf, finalisasi, perbaikan'], correct: 0, bab: 9, explanation: '5 tahapan menulis: التخطيط (perencanaan), المسودة (draf), المراجعة (pemeriksaan), التعديل (perbaikan), النسخة النهائية (finalisasi).' },
+
+        // === MENJODOHKAN (21-25) ===
+        { id: 21, type: 'match', q: 'Pasangkan kata Arab dengan artinya:', pairs: [{ar: 'مُجْتَهِدٌ', id: 'Rajin (lk)'}, {ar: 'ذَكِيَّةٌ', id: 'Cerdas (pr)'}, {ar: 'طَبِيبَةٌ', id: 'Dokter (pr)'}, {ar: 'مُعَلِّمٌ', id: 'Guru (lk)'}, {ar: 'كَاتِبٌ', id: 'Penulis (lk)'}], bab: 9, explanation: 'Kosakata kepribadian & profesi: مُجْتَهِدٌ (rajin lk), ذَكِيَّةٌ (cerdas pr), طَبِيبَةٌ (dokter pr), مُعَلِّمٌ (guru lk), كَاتِبٌ (penulis lk).' },
+        
+        // === MELENGKAPI (26-30) ===
+        { id: 26, type: 'fill', q: '_______ صَدِيقِي أَحْمَد. (Ini temanku Ahmad)', correct: 'هَذَا', bab: 4, explanation: 'هَذَا adalah kata tunjuk dekat untuk mufrad mudzakkar (laki-laki tunggal).' },
+        { id: 27, type: 'fill', q: 'أَنَا _______ اللُّغَةَ الْعَرَبِيَّةَ. (Saya belajar bahasa Arab)', correct: 'أَدْرُسُ', bab: 4, explanation: 'أَدْرُسُ adalah fi\'il mudhari\' dari دَرَسَ untuk dhamir أَنَا.' },
+        { id: 28, type: 'fill', q: 'وُلِدْتُ _______ يَنَايِر 2010. (Saya lahir pada Januari 2010)', correct: 'فِي', bab: 7, explanation: 'فِي (di/pada) digunakan untuk menunjukkan waktu atau tempat.' },
+        { id: 29, type: 'fill', q: 'أَسْكُنُ _______ كُورُوب. (Saya tinggal di Curup)', correct: 'فِي', bab: 8, explanation: 'فِي (di) digunakan untuk menunjukkan tempat tinggal.' },
+        { id: 30, type: 'fill', q: 'أُرِيدُ _______ أَكُونَ طَبِيبًا. (Saya ingin menjadi dokter)', correct: 'أَنْ', bab: 9, explanation: 'أَنْ + fi\'il mudhari\' digunakan untuk menyatakan keinginan/cita-cita.' },
+
+        // === ISTIMĀ' (31-35) ===
+        { id: 31, type: 'istima', q: 'Dengarkan audio, lalu jawab: Berapa umur pembicara?', audio: 'اسْمِي خَالِد. عُمْرِي خَمْسَةَ عَشَرَ عَامًا.', opts: ['13 tahun', '15 tahun', '17 tahun', '20 tahun'], correct: 1, bab: 7, explanation: 'Audio menyebutkan "عُمْرِي خَمْسَةَ عَشَرَ عَامًا" = umurku 15 tahun.' },
+        { id: 32, type: 'istima', q: 'Dengarkan audio, lalu jawab: Di mana pembicara tinggal?', audio: 'أَسْكُنُ فِي بِنجكولو. وَالِدِي مُهَنْدِسٌ.', opts: ['Curup', 'Jakarta', 'Bengkulu', 'Medan'], correct: 2, bab: 8, explanation: 'Audio menyebutkan "أَسْكُنُ فِي بِنجكولو" = aku tinggal di Bengkulu.' },
+        { id: 33, type: 'istima', q: 'Dengarkan audio, lalu jawab: Apa pekerjaan ayah pembicara?', audio: 'وَالِدِي مُهَنْدِسٌ فِي شَرِكَةٍ كَبِيرَةٍ.', opts: ['Dokter', 'Guru', 'Insinyur', 'Pedagang'], correct: 2, bab: 7, explanation: 'Audio menyebutkan "وَالِدِي مُهَنْدِسٌ" = ayahku seorang insinyur.' },
+        { id: 34, type: 'istima', q: 'Dengarkan audio, lalu jawab: Apa hobi pembicara?', audio: 'هِوَايَتِي السِّبَاحَةُ وَالْقِرَاءَةُ.', opts: ['Memasak', 'Berenang & membaca', 'Sepak bola', 'Menggambar'], correct: 1, bab: 3, explanation: 'Audio menyebutkan "هِوَايَتِي السِّبَاحَةُ وَالْقِرَاءَةُ" = hobiku berenang dan membaca.' },
+        { id: 35, type: 'istima', q: 'Dengarkan audio, lalu jawab: Apa cita-cita pembicara?', audio: 'أُرِيدُ أَنْ أَكُونَ كَاتِبًا مَشْهُورًا.', opts: ['Dokter', 'Guru', 'Penulis terkenal', 'Insinyur'], correct: 2, bab: 9, explanation: 'Audio menyebutkan "أُرِيدُ أَنْ أَكُونَ كَاتِبًا مَشْهُورًا" = saya ingin menjadi penulis terkenal.' },
+
+        // === QIRĀ'AH (36-40) ===
+        { id: 36, type: 'qira', q: 'Baca teks berikut, lalu jawab: Di mana Ahmad tinggal?', text: 'تَعَارَفَ الطُّلَّابُ الْجُدُدُ. قَالَ أَحْمَدُ: مَرْحَبًا، اسْمِي أَحْمَدُ بْنُ خَالِد. عُمْرِي خَمْسَةَ عَشَرَ عَامًا. أَسْكُنُ فِي كُورُوب. وَالِدِي طَبِيبٌ. هِوَايَتِي كُرَةُ الْقَدَمِ.', opts: ['Jakarta', 'Curup', 'Bengkulu', 'Medan'], correct: 1, bab: 8, explanation: 'Teks menyebutkan "أَسْكُنُ فِي كُورُوب" = aku tinggal di Curup.' },
+        { id: 37, type: 'qira', q: 'Berdasarkan teks yang sama: Berapa umur Ahmad?', text: '(Teks sama dengan soal 36)', opts: ['13 tahun', '15 tahun', '17 tahun', '20 tahun'], correct: 1, bab: 7, explanation: 'Teks menyebutkan "عُمْرِي خَمْسَةَ عَشَرَ عَامًا" = umurku 15 tahun.' },
+        { id: 38, type: 'qira', q: 'Berdasarkan teks yang sama: Apa pekerjaan ayah Ahmad?', text: '(Teks sama dengan soal 36)', opts: ['Guru', 'Insinyur', 'Dokter', 'Pedagang'], correct: 2, bab: 7, explanation: 'Teks menyebutkan "وَالِدِي طَبِيبٌ" = ayahku seorang dokter.' },
+        { id: 39, type: 'qira', q: 'Berdasarkan teks yang sama: Apa hobi Ahmad?', text: '(Teks sama dengan soal 36)', opts: ['Membaca', 'Berenang', 'Sepak bola', 'Menggambar'], correct: 2, bab: 3, explanation: 'Teks menyebutkan "هِوَايَتِي كُرَةُ الْقَدَمِ" = hobiku sepak bola.' },
+        { id: 40, type: 'qira', q: 'Berdasarkan teks yang sama: Siapa nama lengkap Ahmad?', text: '(Teks sama dengan soal 36)', opts: ['Ahmad bin Sa\'id', 'Ahmad bin Khalid', 'Ahmad bin Umar', 'Ahmad bin Yusuf'], correct: 1, bab: 4, explanation: 'Teks menyebutkan "اسْمِي أَحْمَدُ بْنُ خَالِد" = namaku Ahmad bin Khalid.' }
+    ];
+
+    // ============ NAVIGASI & FORM ============
+    document.getElementById('persetujuan').addEventListener('change', function() {
+        document.getElementById('btn-mulai-ujian').disabled = !this.checked;
+    });
+
+    function goToForm() {
+        document.getElementById('pembuka-ujian').classList.add('hidden');
+        document.getElementById('form-identitas').classList.remove('hidden');
+        window.scrollTo(0, 0);
+    }
+    function backToPembuka() {
+        document.getElementById('form-identitas').classList.add('hidden');
+        document.getElementById('pembuka-ujian').classList.remove('hidden');
+    }
+
+    function startExam() {
+        const nama = document.getElementById('input-nama').value.trim();
+        const kelas = document.getElementById('input-kelas').value;
+        const nomor = document.getElementById('input-nomor').value.trim();
+        if (!nama || !kelas || !nomor) { alert('Mohon isi semua data identitas dengan lengkap.'); return; }
+        
+        examState.identity = { nama, kelas, nomor };
+        examState.started = true;
+        examState.startTime = Date.now();
+        
+        saveState();
+        renderQuestionNav();
+        showQuestion(0);
+        
+        document.getElementById('form-identitas').classList.add('hidden');
+        document.getElementById('area-ujian').classList.remove('hidden');
+        document.getElementById('timer-display').classList.remove('hidden');
+        
+        startTimer();
+        window.scrollTo(0, 0);
+    }
+
+    // ============ TIMER ============
+    let timerInterval = null;
+    function startTimer() {
+        updateTimer();
+        timerInterval = setInterval(() => {
+            const elapsed = Date.now() - examState.startTime;
+            const remaining = EXAM_DURATION - elapsed;
+            if (remaining <= 0) {
+                clearInterval(timerInterval);
+                document.getElementById('modal-timeup').classList.remove('hidden');
+                return;
+            }
+            updateTimerDisplay(remaining);
+        }, 1000);
+    }
+    function updateTimer() {
+        const elapsed = Date.now() - examState.startTime;
+        const remaining = EXAM_DURATION - elapsed;
+        updateTimerDisplay(remaining);
+    }
+    function updateTimerDisplay(ms) {
+        const mins = Math.floor(ms / 60000);
+        const secs = Math.floor((ms % 60000) / 1000);
+        const text = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+        document.getElementById('timer-text').innerText = text;
+        const timer = document.getElementById('timer-display');
+        if (ms < 10 * 60 * 1000) timer.classList.add('timer-warning');
+        else timer.classList.remove('timer-warning');
+    }
+
+    // ============ RENDER SOAL ============
+    function renderQuestionNav() {
+        const nav = document.getElementById('question-nav');
+        nav.innerHTML = '';
+        questions.forEach((q, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'question-nav-btn';
+            btn.innerText = i + 1;
+            btn.onclick = () => showQuestion(i);
+            if (examState.answers[q.id] !== undefined) btn.classList.add('answered');
+            if (examState.flags.has(q.id)) btn.classList.add('flagged');
+            if (i === examState.currentQ) btn.classList.add('current');
+            nav.appendChild(btn);
+        });
+        updateCounts();
+    }
+    function updateCounts() {
+        const answered = Object.keys(examState.answers).length;
+        document.getElementById('answered-count').innerText = answered;
+        document.getElementById('flagged-count').innerText = examState.flags.size;
+    }
+
+    function showQuestion(idx) {
+        examState.currentQ = idx;
+        const q = questions[idx];
+        document.getElementById('current-q-num').innerText = idx + 1;
+        const content = document.getElementById('question-content');
+        content.innerHTML = '';
+        
+        const header = document.createElement('div');
+        header.className = 'mb-4';
+        header.innerHTML = `<p class="font-semibold text-luxury-purple leading-relaxed"><span class="text-luxury-gold font-bold">${idx + 1}.</span> ${q.q}</p><p class="text-xs text-luxury-purple/50 mt-1">📚 Bab ${q.bab}</p>`;
+        content.appendChild(header);
+        
+        if (q.type === 'mcq' || q.type === 'istima' || q.type === 'qira') {
+            if (q.type === 'istima') {
+                const audioBtn = document.createElement('button');
+                audioBtn.className = 'mb-4 w-full px-4 py-3 bg-luxury-gold text-white rounded-lg hover:bg-luxury-purple transition-colors flex items-center justify-center gap-2';
+                audioBtn.innerHTML = '🔊 Putar Audio <span class="text-xs opacity-70">(klik untuk mendengar)</span>';
+                audioBtn.onclick = () => speakArabic(q.audio);
+                content.appendChild(audioBtn);
+            }
+            if (q.type === 'qira' && idx === 36) {
+                const textBox = document.createElement('div');
+                textBox.className = 'mb-4 bg-luxury-pink p-4 rounded-lg font-arabic text-xl text-luxury-purple text-arabic leading-loose';
+                textBox.dir = 'rtl';
+                textBox.innerText = 'تَعَارَفَ الطُّلَّابُ الْجُدُدُ. قَالَ أَحْمَدُ: مَرْحَبًا، اسْمِي أَحْمَدُ بْنُ خَالِد. عُمْرِي خَمْسَةَ عَشَرَ عَامًا. أَسْكُنُ فِي كُورُوب. وَالِدِي طَبِيبٌ. هِوَايَتِي كُرَةُ الْقَدَمِ.';
+                content.appendChild(textBox);
+            } else if (q.type === 'qira' && idx > 36) {
+                const note = document.createElement('p');
+                note.className = 'mb-4 text-sm text-luxury-purple/60 italic';
+                note.innerText = '(Gunakan teks bacaan yang sama dengan soal nomor 36)';
+                content.appendChild(note);
+            }
+            const optsDiv = document.createElement('div');
+            optsDiv.className = 'space-y-2';
+            q.opts.forEach((opt, j) => {
+                const label = document.createElement('label');
+                label.className = 'flex items-center gap-3 p-3 rounded border border-luxury-purple/20 cursor-pointer hover:bg-luxury-pink transition-colors';
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `q${q.id}`;
+                radio.value = j;
+                radio.className = 'accent-luxury-gold';
+                if (examState.answers[q.id] === j) radio.checked = true;
+                radio.onchange = () => { examState.answers[q.id] = j; saveState(); renderQuestionNav(); };
+                const span = document.createElement('span');
+                span.innerHTML = /[\u0600-\u06FF]/.test(opt) ? `<span class="font-arabic text-arabic">${opt}</span>` : opt;
+                label.appendChild(radio);
+                label.appendChild(span);
+                optsDiv.appendChild(label);
+            });
+            content.appendChild(optsDiv);
+        } else if (q.type === 'match') {
+            const matchDiv = document.createElement('div');
+            matchDiv.className = 'grid grid-cols-2 gap-4';
+            const colA = document.createElement('div');
+            colA.className = 'space-y-2';
+            colA.innerHTML = '<p class="text-xs font-bold text-luxury-purple/70 uppercase tracking-wider mb-2">Kolom A (Arab)</p>';
+            const colB = document.createElement('div');
+            colB.className = 'space-y-2';
+            colB.innerHTML = '<p class="text-xs font-bold text-luxury-purple/70 uppercase tracking-wider mb-2">Kolom B (Indonesia)</p>';
+            
+            const shuffledB = [...q.pairs].sort(() => 0.5 - Math.random());
+            q.pairs.forEach((p, i) => {
+                const btnA = document.createElement('button');
+                btnA.className = 'match-btn-a w-full p-3 bg-luxury-purple text-white rounded font-arabic text-arabic text-lg hover:bg-luxury-purpleLight transition-all';
+                btnA.dataset.pairIdx = i;
+                btnA.innerText = p.ar;
+                btnA.onclick = () => selectMatchA(btnA);
+                colA.appendChild(btnA);
+            });
+            shuffledB.forEach((p) => {
+                const origIdx = q.pairs.findIndex(x => x.id === p.id);
+                const btnB = document.createElement('button');
+                btnB.className = 'match-btn-b w-full p-3 bg-luxury-pink text-luxury-purple rounded hover:bg-luxury-gold/30 transition-all';
+                btnB.dataset.pairIdx = origIdx;
+                btnB.innerText = p.id;
+                btnB.onclick = () => selectMatchB(btnB);
+                colB.appendChild(btnB);
+            });
+            matchDiv.appendChild(colA);
+            matchDiv.appendChild(colB);
+            content.appendChild(matchDiv);
+            
+            if (examState.answers[q.id]) {
+                const saved = examState.answers[q.id];
+                Object.keys(saved).forEach(aIdx => {
+                    const aBtn = colA.querySelector(`[data-pair-idx="${aIdx}"]`);
+                    const bBtn = colB.querySelector(`[data-pair-idx="${saved[aIdx]}"]`);
+                    if (aBtn && bBtn) {
+                        aBtn.classList.add('bg-luxury-gold', 'text-white');
+                        bBtn.classList.add('bg-luxury-gold', 'text-white');
+                    }
+                });
+            }
+        } else if (q.type === 'fill') {
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'w-full p-3 border-b-2 border-luxury-gold bg-transparent focus:outline-none focus:border-luxury-purple text-arabic font-arabic text-xl';
+            input.dir = 'rtl';
+            input.placeholder = 'اُكْتُبِ الْجَوَابَ...';
+            if (examState.answers[q.id]) input.value = examState.answers[q.id];
+            input.oninput = () => {
+                if (input.value.trim()) examState.answers[q.id] = input.value.trim();
+                else delete examState.answers[q.id];
+                saveState();
+                renderQuestionNav();
+            };
+            content.appendChild(input);
+            const note = document.createElement('p');
+            note.className = 'text-xs text-luxury-purple/60 mt-2 italic';
+            note.innerText = '💡 Jawaban dapat ditulis dengan atau tanpa harakat.';
+            content.appendChild(note);
+        }
+        
+        document.querySelectorAll('.question-nav-btn').forEach((btn, i) => {
+            btn.classList.toggle('current', i === idx);
+        });
+        
+        document.getElementById('btn-prev').style.visibility = idx === 0 ? 'hidden' : 'visible';
+        document.getElementById('btn-next').classList.toggle('hidden', idx === questions.length - 1);
+        document.getElementById('btn-submit').classList.toggle('hidden', idx !== questions.length - 1);
+        
+        updateFlagButton();
+    }
+
+    // ============ MATCHING LOGIC ============
+    let matchSelectedA = null;
+    function selectMatchA(btn) {
+        document.querySelectorAll('.match-btn-a').forEach(b => b.classList.remove('ring-4', 'ring-luxury-gold'));
+        btn.classList.add('ring-4', 'ring-luxury-gold');
+        matchSelectedA = btn;
+    }
+    function selectMatchB(btn) {
+        if (!matchSelectedA) { alert('Pilih kata di Kolom A terlebih dahulu.'); return; }
+        const q = questions[examState.currentQ];
+        const aIdx = parseInt(matchSelectedA.dataset.pairIdx);
+        const bIdx = parseInt(btn.dataset.pairIdx);
+        
+        if (!examState.answers[q.id]) examState.answers[q.id] = {};
+        
+        Object.keys(examState.answers[q.id]).forEach(k => {
+            if (examState.answers[q.id][k] === bIdx) {
+                delete examState.answers[q.id][k];
+                const prevB = document.querySelector(`.match-btn-b[data-pair-idx="${bIdx}"]`);
+                if (prevB) prevB.classList.remove('bg-luxury-gold', 'text-white');
+            }
+        });
+        
+        const prevBIdx = examState.answers[q.id][aIdx];
+        if (prevBIdx !== undefined) {
+            const prevB = document.querySelector(`.match-btn-b[data-pair-idx="${prevBIdx}"]`);
+            if (prevB) prevB.classList.remove('bg-luxury-gold', 'text-white');
+        }
+        
+        examState.answers[q.id][aIdx] = bIdx;
+        matchSelectedA.classList.add('bg-luxury-gold', 'text-white');
+        matchSelectedA.classList.remove('ring-4', 'ring-luxury-gold');
+        btn.classList.add('bg-luxury-gold', 'text-white');
+        matchSelectedA = null;
+        
+        saveState();
+        renderQuestionNav();
+    }
+
+    // ============ FLAG & NAVIGATION ============
+    function toggleFlag() {
+        const q = questions[examState.currentQ];
+        if (examState.flags.has(q.id)) examState.flags.delete(q.id);
+        else examState.flags.add(q.id);
+        updateFlagButton();
+        saveState();
+        renderQuestionNav();
+    }
+    function updateFlagButton() {
+        const q = questions[examState.currentQ];
+        const btn = document.getElementById('btn-flag');
+        const text = document.getElementById('flag-text');
+        if (examState.flags.has(q.id)) {
+            btn.classList.add('bg-yellow-500', 'text-white', 'border-yellow-500');
+            text.innerText = 'Ditandai Ragu';
+        } else {
+            btn.classList.remove('bg-yellow-500', 'text-white');
+            text.innerText = 'Tandai Ragu';
+        }
+    }
+    function prevQuestion() {
+        if (examState.currentQ > 0) showQuestion(examState.currentQ - 1);
+    }
+    function nextQuestion() {
+        if (examState.currentQ < questions.length - 1) showQuestion(examState.currentQ + 1);
+    }
+
+    // ============ SUBMIT ============
+    function confirmSubmit() {
+        const answered = Object.keys(examState.answers).length;
+        const unanswered = questions.length - answered;
+        const flagged = examState.flags.size;
+        const info = document.getElementById('unanswered-info');
+        info.innerHTML = `
+            <p><strong>Soal terjawab:</strong> ${answered}/40</p>
+            <p><strong>Soal belum dijawab:</strong> ${unanswered}</p>
+            <p><strong>Soal ditandai ragu:</strong> ${flagged}</p>
+        `;
+        document.getElementById('modal-confirm').classList.remove('hidden');
+    }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function submitObjectiveExam() {
+        closeModal('modal-confirm');
+        closeModal('modal-timeup');
+        clearInterval(timerInterval);
+        examState.objectiveFinished = true;
+        examState.finishTime = Date.now();
+        saveState();
+        
+        document.getElementById('area-ujian').classList.add('hidden');
+        document.getElementById('ujian-subjektif').classList.remove('hidden');
+        document.getElementById('timer-display').classList.add('hidden');
+        window.scrollTo(0, 0);
+    }
+
+    // ============ SUBJEKTIF ============
+    let mediaRecorder = null;
+    let audioChunks = [];
+    async function startRecording() {
+        const btn = document.getElementById('record-btn');
+        const status = document.getElementById('recording-status');
+        const playerContainer = document.getElementById('audio-player-container');
+        
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+            mediaRecorder.stop();
+            btn.innerHTML = '🎙️ Mulai Rekam';
+            btn.classList.remove('recording-active', 'bg-red-600');
+            btn.classList.add('bg-luxury-purple');
+            return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            status.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            status.classList.add('text-yellow-600');
+            status.innerHTML = '⚠️ Perangkat tidak mendukung perekaman. Silakan praktik berbicara tanpa merekam. Guru akan menilai berdasarkan praktik langsung.';
+            return;
+        }
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRecorder = new MediaRecorder(stream);
+            audioChunks = [];
+            mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+            mediaRecorder.onstop = () => {
+                const blob = new Blob(audioChunks, { type: 'audio/webm' });
+                const url = URL.createObjectURL(blob);
+                playerContainer.classList.remove('hidden');
+                playerContainer.innerHTML = `
+                    <p class="text-xs text-luxury-purple/70 mb-1">Hasil rekaman:</p>
+                    <audio controls src="${url}" class="w-full"></audio>
+                    <a href="${url}" download="kalam-uas.webm" class="text-xs text-luxury-gold hover:underline">💾 Unduh rekaman</a>
+                `;
+                stream.getTracks().forEach(t => t.stop());
+            };
+            mediaRecorder.start();
+            btn.innerHTML = '⏹️ Berhenti Rekam';
+            btn.classList.remove('bg-luxury-purple');
+            btn.classList.add('recording-active', 'bg-red-600');
+            status.classList.remove('hidden', 'text-green-600', 'text-yellow-600');
+            status.classList.add('text-red-600');
+            status.innerText = '🔴 Merekam... Klik tombol untuk berhenti.';
+        } catch (err) {
+            status.classList.remove('hidden', 'text-green-600', 'text-yellow-600');
+            status.classList.add('text-red-600');
+            status.innerHTML = '⚠️ Izin mikrofon ditolak. Silakan izinkan akses mikrofon atau praktik tanpa merekam.';
+        }
+    }
+
+    function saveKitabah() {
+        const title = document.getElementById('kitabah-title').value;
+        const content = document.getElementById('kitabah-content').value;
+        localStorage.setItem('uas_kitabah', JSON.stringify({ title, content }));
+        document.getElementById('kitabah-saved').classList.remove('hidden');
+        setTimeout(() => document.getElementById('kitabah-saved').classList.add('hidden'), 3000);
+    }
+
+    document.getElementById('kitabah-content')?.addEventListener('input', function() {
+        const text = this.value;
+        document.getElementById('kitabah-count').innerText = text.length;
+        const sentences = text.split(/[.!؟]/).filter(s => s.trim().length > 0).length;
+        document.getElementById('kitabah-sentences').innerText = sentences;
+    });
+
+    function finishAllExam() {
+        const title = document.getElementById('kitabah-title').value.trim();
+        const content = document.getElementById('kitabah-content').value.trim();
+        if (!title || !content) {
+            if (!confirm('Anda belum mengisi salah satu bagian kitabah. Tetap lanjutkan?')) return;
+        }
+        examState.subjectiveFinished = true;
+        examState.kitabah = { title, content };
+        saveState();
+        showResults();
+    }
+
+    // ============ HASIL ============
+    function showResults() {
+        document.getElementById('ujian-subjektif').classList.add('hidden');
+        document.getElementById('hasil-ujian').classList.remove('hidden');
+        
+        document.getElementById('hasil-nama').innerText = examState.identity.nama;
+        document.getElementById('hasil-kelas').innerText = examState.identity.kelas;
+        document.getElementById('hasil-nomor').innerText = examState.identity.nomor;
+        document.getElementById('hasil-tanggal').innerText = new Date(examState.startTime).toLocaleString('id-ID');
+        const duration = Math.round((examState.finishTime - examState.startTime) / 60000);
+        document.getElementById('hasil-waktu').innerText = `${duration} menit`;
+        document.getElementById('hasil-status-ujian').innerText = 'Selesai';
+        
+        let pgCorrect = 0, matchCorrect = 0, fillCorrect = 0, istimaCorrect = 0, qiraCorrect = 0;
+        
+        questions.forEach(q => {
+            const userAns = examState.answers[q.id];
+            let isCorrect = false;
+            
+            if (q.type === 'mcq' || q.type === 'istima' || q.type === 'qira') {
+                isCorrect = userAns === q.correct;
+            } else if (q.type === 'fill') {
+                isCorrect = normalize(userAns || '') === normalize(q.correct);
+            } else if (q.type === 'match') {
+                if (userAns && typeof userAns === 'object') {
+                    let matched = 0;
+                    Object.keys(userAns).forEach(aIdx => {
+                        if (parseInt(aIdx) === userAns[aIdx]) matched++;
+                    });
+                    if (q.id === 21) matchCorrect = matched;
+                    return;
+                }
+            }
+            
+            if (isCorrect) {
+                if (q.id >= 1 && q.id <= 20) pgCorrect++;
+                else if (q.id >= 26 && q.id <= 30) fillCorrect++;
+                else if (q.id >= 31 && q.id <= 35) istimaCorrect++;
+                else if (q.id >= 36 && q.id <= 40) qiraCorrect++;
+            }
+        });
+        
+        // Skor: 2 poin per soal objektif
+        const pgScore = pgCorrect * 2; // max 40
+        const matchScore = matchCorrect * 2; // max 10
+        const fillScore = fillCorrect * 2; // max 10
+        const istimaScore = istimaCorrect * 2; // max 10
+        const qiraScore = qiraCorrect * 2; // max 10
+        const totalObjektif = pgScore + matchScore + fillScore + istimaScore + qiraScore; // max 80
+        
+        document.getElementById('nilai-pg').innerText = pgScore;
+        document.getElementById('nilai-match').innerText = matchScore;
+        document.getElementById('nilai-fill').innerText = fillScore;
+        document.getElementById('nilai-istima').innerText = istimaScore;
+        document.getElementById('nilai-qira').innerText = qiraScore;
+        document.getElementById('nilai-objektif').innerText = totalObjektif;
+        
+        examState.scores = { pg: pgScore, match: matchScore, fill: fillScore, istima: istimaScore, qira: qiraScore, objektif: totalObjektif };
+        
+        hitungNilaiAkhir();
+        renderPembahasan();
+        checkCertificateEligibility();
+        
+        saveState();
+        window.scrollTo(0, 0);
+    }
+
+    function hitungNilaiAkhir() {
+        const kalam = parseInt(document.getElementById('nilai-kalam-input').value) || 0;
+        const kitabah = parseInt(document.getElementById('nilai-kitabah-input').value) || 0;
+        const objektif = examState.scores?.objektif || 0;
+        const finalScore = objektif + kalam + kitabah;
+        
+        document.getElementById('nilai-akhir').innerText = finalScore;
+        
+        const circle = document.getElementById('score-circle');
+        circle.classList.remove('bg-luxury-purple', 'bg-green-600', 'bg-yellow-500', 'bg-red-500');
+        if (finalScore >= 85) circle.classList.add('bg-green-600');
+        else if (finalScore >= 75) circle.classList.add('bg-luxury-purple');
+        else if (finalScore >= 65) circle.classList.add('bg-yellow-500');
+        else circle.classList.add('bg-red-500');
+        
+        let predikat = '-';
+        if (finalScore >= 85) predikat = 'A (Sangat Baik)';
+        else if (finalScore >= 75) predikat = 'B (Baik)';
+        else if (finalScore >= 65) predikat = 'C (Cukup)';
+        else predikat = 'D (Perlu Perbaikan)';
+        document.getElementById('predikat').innerText = predikat;
+        
+        const tuntas = finalScore >= 75;
+        document.getElementById('status-tuntas').innerText = tuntas ? '✓ TUNTAS' : '✗ BELUM TUNTAS';
+        
+        examState.finalScore = finalScore;
+        examState.kalam = kalam;
+        examState.kitabah = kitabah;
+        examState.predikat = predikat;
+        saveState();
+        
+        // Update sertifikat jika sudah ditampilkan
+        if (!document.getElementById('sertifikat-section').classList.contains('hidden')) {
+            checkCertificateEligibility();
+        }
+    }
+
+    function renderPembahasan() {
+        const container = document.getElementById('pembahasan-container');
+        container.innerHTML = '';
+        questions.forEach((q, i) => {
+            const userAns = examState.answers[q.id];
+            let isCorrect = false;
+            let userAnswerText = '(tidak dijawab)';
+            let correctAnswerText = '';
+            
+            if (q.type === 'mcq' || q.type === 'istima' || q.type === 'qira') {
+                isCorrect = userAns === q.correct;
+                userAnswerText = userAns !== undefined ? q.opts[userAns] : '(tidak dijawab)';
+                correctAnswerText = q.opts[q.correct];
+            } else if (q.type === 'fill') {
+                isCorrect = normalize(userAns || '') === normalize(q.correct);
+                userAnswerText = userAns || '(tidak dijawab)';
+                correctAnswerText = q.correct;
+            } else if (q.type === 'match') {
+                if (userAns && typeof userAns === 'object') {
+                    let matched = 0;
+                    Object.keys(userAns).forEach(aIdx => {
+                        if (parseInt(aIdx) === userAns[aIdx]) matched++;
+                    });
+                    isCorrect = matched === q.pairs.length;
+                    userAnswerText = `${matched}/${q.pairs.length} pasangan benar`;
+                    correctAnswerText = q.pairs.map(p => `${p.ar} = ${p.id}`).join(', ');
+                }
+            }
+            
+            const div = document.createElement('div');
+            div.className = `p-3 rounded text-sm ${isCorrect ? 'bg-green-50 border-l-4 border-green-500' : 'bg-red-50 border-l-4 border-red-500'}`;
+            div.innerHTML = `
+                <div class="flex items-start gap-2">
+                    <span class="font-bold ${isCorrect ? 'text-green-700' : 'text-red-700'}">${isCorrect ? '✓' : '✗'} Soal ${i+1}:</span>
+                    <div class="flex-1">
+                        <p class="text-luxury-purple/80 mb-1">${q.q}</p>
+                        <p class="text-xs"><strong>Jawaban Anda:</strong> <span class="font-arabic text-arabic">${userAnswerText}</span></p>
+                        ${!isCorrect ? `<p class="text-xs"><strong>Jawaban benar:</strong> <span class="font-arabic text-arabic">${correctAnswerText}</span></p>` : ''}
+                        <p class="text-xs text-luxury-purple/60 mt-1 italic">${q.explanation}</p>
+                    </div>
+                </div>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function normalize(s) { return (s || '').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/\s+/g, ' ').trim(); }
+
+    function saveFinalReflection() {
+        const note = document.getElementById('final-reflection').value;
+        localStorage.setItem('uas_final_reflection', note);
+        document.getElementById('final-reflection-saved').classList.remove('hidden');
+        setTimeout(() => document.getElementById('final-reflection-saved').classList.add('hidden'), 3000);
+    }
+
+    // ============ SERTIFIKAT ============
+    function checkCertificateEligibility() {
+        const statusDiv = document.getElementById('certificate-status');
+        const certContainer = document.getElementById('certificate-container');
+        
+        // Cek progres bab 1-9
+        const chapterProgress = [];
+        for (let i = 1; i <= 9; i++) {
+            const key = `bab${i}_completed`;
+            const stored = localStorage.getItem(key);
+            if (stored === 'true') chapterProgress.push({ num: i, status: 'completed' });
+            else if (stored === 'false') chapterProgress.push({ num: i, status: 'incomplete' });
+            else chapterProgress.push({ num: i, status: 'unknown' });
+        }
+        
+        const allCompleted = chapterProgress.every(c => c.status === 'completed');
+        const hasUnknown = chapterProgress.some(c => c.status === 'unknown');
+        const finalScore = examState.finalScore || 0;
+        const passed = finalScore >= 75;
+        
+        // Tampilkan indikator progres bab
+        let progressHTML = '<div class="mb-4"><p class="text-sm font-semibold text-luxury-purple mb-2">📊 Progres Bab 1-9:</p><div class="flex flex-wrap gap-1">';
+        chapterProgress.forEach(c => {
+            const color = c.status === 'completed' ? 'completed' : c.status === 'incomplete' ? 'incomplete' : 'unknown';
+            progressHTML += `<span class="chapter-dot ${color}" title="Bab ${c.num}: ${c.status === 'completed' ? 'Selesai' : c.status === 'incomplete' ? 'Belum selesai' : 'Tidak diketahui'}"></span>`;
+        });
+        progressHTML += '</div><p class="text-xs text-luxury-purple/60 mt-2"><span class="chapter-dot completed"></span> Selesai <span class="chapter-dot incomplete"></span> Belum <span class="chapter-dot unknown"></span> Tidak terdeteksi</p></div>';
+        
+        statusDiv.innerHTML = progressHTML;
+        
+        let issues = [];
+        if (hasUnknown) {
+            issues.push('⚠️ <strong>Progres bab tidak dapat diverifikasi.</strong> Sistem tidak menemukan data penyelesaian bab 1-9 di perangkat ini. Hal ini dapat terjadi jika: (a) Anda belum menyelesaikan beberapa bab, atau (b) data progres tidak tersimpan karena browser/device berbeda.');
+        }
+        if (!allCompleted && !hasUnknown) {
+            const incomplete = chapterProgress.filter(c => c.status === 'incomplete').map(c => c.num);
+            issues.push(`⚠️ Anda belum menyelesaikan bab: ${incomplete.join(', ')}. Silakan selesaikan seluruh bab terlebih dahulu.`);
+        }
+        if (!passed) {
+            issues.push(`⚠️ Nilai akhir UAS Anda (${finalScore}) belum mencapai batas ketuntasan (75). Silakan pelajari kembali materi dan ikuti ujian remedial.`);
+        }
+        
+        if (issues.length > 0) {
+            statusDiv.innerHTML += `<div class="bg-yellow-50 border border-yellow-300 p-4 rounded-lg text-sm text-luxury-purple/80">${issues.map(i => `<p class="mb-2">${i}</p>`).join('')}<p class="mt-3 text-xs italic">💡 <strong>Catatan:</strong> Sertifikat hanya dapat diterbitkan jika seluruh bab telah diselesaikan DAN nilai UAS mencapai minimal 75. Data progres disimpan per-perangkat, sehingga pastikan Anda menggunakan perangkat yang sama saat belajar.</p></div>`;
+            certContainer.classList.add('hidden');
+        } else {
+            statusDiv.innerHTML += `<div class="bg-green-50 border border-green-300 p-4 rounded-lg text-sm text-green-700"><strong>🎉 Selamat!</strong> Anda memenuhi syarat untuk menerima sertifikat penyelesaian e-modul. Silakan lihat sertifikat Anda di bawah dan cetak jika diperlukan.</div>`;
+            certContainer.classList.remove('hidden');
+            
+            // Isi data sertifikat
+            document.getElementById('cert-name').innerText = examState.identity.nama;
+            document.getElementById('cert-class').innerText = examState.identity.kelas;
+            document.getElementById('cert-date').innerText = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            document.getElementById('cert-score').innerText = finalScore;
+            document.getElementById('cert-score-2').innerText = finalScore;
+            document.getElementById('cert-predicate').innerText = examState.predikat || '-';
+        }
+    }
+
+    function printCertificate() {
+        const certContent = document.getElementById('certificate-content');
+        const printWindow = window.open('', '', 'width=800,height=600');
+        printWindow.document.write(`
+            <html>
+            <head>
+                <title>Sertifikat - ${examState.identity.nama}</title>
+                <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+                <style>
+                    body { margin: 0; padding: 20px; background: white; font-family: 'Inter', sans-serif; }
+                    .certificate { background: linear-gradient(135deg, #fdf2f8 0%, #ffffff 50%, #fdf2f8 100%); border: 3px double #d4af37; padding: 3rem; text-align: center; position: relative; }
+                    .certificate::before { content: ''; position: absolute; inset: 15px; border: 2px solid #d4af37; }
+                    .certificate::after { content: ''; position: absolute; inset: 25px; border: 1px solid rgba(212, 175, 55, 0.3); }
+                    .gold-gradient-text { background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #d4af37 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+                    .font-serif { font-family: 'Playfair Display', serif; }
+                    .font-arabic { font-family: 'Amiri', serif; direction: rtl; }
+                    .certificate-seal { width: 100px; height: 100px; background: radial-gradient(circle, #d4af37 0%, #4c1d95 100%); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: white; font-weight: bold; margin: 0 auto 1rem; }
+                </style>
+            </head>
+            <body>${certContent.outerHTML}</body>
+            </html>
+        `);
+        printWindow.document.close();
+        setTimeout(() => { printWindow.print(); }, 500);
+    }
+
+    // ============ TTS ============
+    let arabicVoice = null;
+    function loadVoices() {
+        const voices = window.speechSynthesis.getVoices();
+        arabicVoice = voices.find(v => v.lang.includes('ar'));
+        if (!arabicVoice && 'speechSynthesis' in window) {
+            document.getElementById('audio-notice').classList.remove('hidden');
+            setTimeout(() => document.getElementById('audio-notice').classList.add('hidden'), 5000);
+        }
+    }
+    if ('speechSynthesis' in window) { window.speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); }
+    function speakArabic(text) {
+        if (!('speechSynthesis' in window)) { alert("Browser tidak mendukung TTS."); return; }
+        if (!text || text.trim() === '') return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ar-SA'; u.rate = 0.85;
+        if (arabicVoice) u.voice = arabicVoice;
+        window.speechSynthesis.speak(u);
+    }
+
+    // ============ LOCAL STORAGE ============
+    function saveState() {
+        try {
+            const data = {
+                ...examState,
+                flags: Array.from(examState.flags)
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) { console.warn('localStorage tidak tersedia'); }
+    }
+    function loadState() {
+        try {
+            const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+            if (data) {
+                examState = { ...data, flags: new Set(data.flags || []) };
+                if (examState.started && !examState.objectiveFinished) {
+                    const elapsed = Date.now() - examState.startTime;
+                    if (elapsed < EXAM_DURATION) {
+                        document.getElementById('pembuka-ujian').classList.add('hidden');
+                        document.getElementById('form-identitas').classList.add('hidden');
+                        document.getElementById('area-ujian').classList.remove('hidden');
+                        document.getElementById('timer-display').classList.remove('hidden');
+                        document.getElementById('input-nama').value = examState.identity.nama;
+                        document.getElementById('input-kelas').value = examState.identity.kelas;
+                        document.getElementById('input-nomor').value = examState.identity.nomor;
+                        renderQuestionNav();
+                        showQuestion(examState.currentQ);
+                        startTimer();
+                    } else {
+                        examState.objectiveFinished = true;
+                        examState.finishTime = examState.startTime + EXAM_DURATION;
+                        saveState();
+                        document.getElementById('modal-timeup').classList.remove('hidden');
+                    }
+                } else if (examState.objectiveFinished && !examState.subjectiveFinished) {
+                    document.getElementById('pembuka-ujian').classList.add('hidden');
+                    document.getElementById('form-identitas').classList.add('hidden');
+                    document.getElementById('ujian-subjektif').classList.remove('hidden');
+                } else if (examState.subjectiveFinished) {
+                    document.getElementById('pembuka-ujian').classList.add('hidden');
+                    document.getElementById('form-identitas').classList.add('hidden');
+                    showResults();
+                }
+            }
+        } catch (e) { console.warn('Gagal memuat state'); }
+    }
+    loadState();
+    </script>
+</body>
+</html>
